@@ -4,7 +4,7 @@ Welcome to the Coding Standards Wiki! The idea of this wiki is to document whate
 1. _[Coding Standards](#coding-standards)_: Anything that has to do with coding itself so that it's more readable, this includes naming variables, functions, and classes, code indenting, etc.
 2. _Software Development_:  
 
-# <a name="coding-standards"></a>Coding Standards ([go back](# Contents))
+# <a name="coding-standards"></a>Coding Standards ([go back](#Contents))
 
 1. The 80 characters rule.
 2. When possible, structure your code as sections/files, with files holding similar functions
