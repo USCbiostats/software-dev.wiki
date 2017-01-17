@@ -42,21 +42,32 @@ Welcome to the Coding Standards Wiki! The idea of this wiki is to document whate
 
 ## Variable/Objects names
 
-1. Never use dots to name objects, e.g. `my.object`. Both R and C++ use the dot symbol to access (or call) methods.
+1. Never use dots to name objects, e.g. `my.object`. Both R and C++ use the dot symbol to access (or call) methods. Instead use either underscore or capital letters, e.g. `my_object` or `myObject`.
 2. Whenever possible, use informative names, e.g. `loglike` instead of `var1`
 
 # <a name="software-thinking"></a> Software Thinking
 
+
+
+
 # <a name="development-workflow"></a> Development Workflow
 
-# <a name="extra"></a>Extra
+Unfolding the "Software Thinking", once you have set up the project (whereas an R package, C/C++ library, etc.), the development workflow is an iterative process. For each `fun` in `functions` do:
+    
+1.  Write down the function
+2.  Document the function: Input/output, examples, and references.
+3.  Write down the tests
+4.  Build (compile) the package
+5.  Run the tests and make sure `fun` didn't break anything.
+
+# <a name="misc"></a>Misc
 
 ## R-packages
 
-1. Use devtools
-2. Use travis-ci
-3. Use roxygen
-4. Use testthat + codecov
+*   [`devtools`](https://github.com/hadley/devtools#devtools): An R package for package developers.
+*   [`roxygen`](https://github.com/klutometis/roxygen#roxygen2): For documenting functions.
+*   [`testthat`](https://github.com/hadley/testthat#testthat): For making testing fun.
+*   [`codecov`](https://github.com/jimhester/covr#covr): To track the code coverage.
 
 ## More references
 
