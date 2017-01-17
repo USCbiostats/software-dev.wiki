@@ -1,6 +1,13 @@
-Welcome to the Coding Standards Wiki! The idea of this wiki is to document whatever coding practices should we consider as standards. To contribute, please attain to the follow guidelines:
+# Welcome to the Software Development Wiki!
 
-# <a name="contents"></a>Contents
+The idea of this wiki is to document whatever Software Development practices should we consider as standards. To contribute, please attain to the follow guidelines:
+
+1.  **Keep it simple**: The home page (this page) is for general guidelines. More elaborated recommendations or examples should be provided in each topic's specific page.
+
+2.  Unless previously agreed, **don't overwrite content**.
+
+And that's it! Currently, the wiki is divided in the following sections:
+
 1.  _[Coding Standards](#coding-standards)_: Anything that has to do with coding itself so that it's more readable, this includes naming variables, functions, and classes, code indenting, etc.
 
 2.  _[Software Thinking](#software-thinking)_: Before starting to write a piece of software...
