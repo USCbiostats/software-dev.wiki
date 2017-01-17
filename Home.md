@@ -52,6 +52,8 @@ Welcome to the Coding Standards Wiki! The idea of this wiki is to document whate
 
 # <a name="development-workflow"></a> Development Workflow
 
+## General Overview
+
 Unfolding the "Software Thinking", once you have set up the project (whereas an R package, C/C++ library, etc.), the development workflow is an iterative process. For each `fun` in `functions` do:
     
 1.  Write down the function
@@ -59,6 +61,7 @@ Unfolding the "Software Thinking", once you have set up the project (whereas an 
 3.  Write down the tests
 4.  Build (compile) the package
 5.  Run the tests and make sure `fun` didn't break anything.
+6.  Update the `news.md` and `ChangeLog` files
 
 # <a name="misc"></a>Misc
 
