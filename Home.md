@@ -68,7 +68,7 @@ Unfolding the "Software Thinking", once you have set up the project (whereas an 
 3.  Write down the tests
 4.  Build (compile) the package
 5.  Run the tests and make sure `fun` didn't break anything.
-6.  Update the `news.md` and `ChangeLog` files
+6.  Update the `news.md` and `ChangeLog` files (that sounds like a good idea)
 
 # <a name="misc"></a>Misc
 
