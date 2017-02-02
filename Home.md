@@ -54,8 +54,9 @@ And that's it! Currently, the wiki is divided in the following sections:
 
 # <a name="software-thinking"></a> Software Thinking
 
+ABCDE[^6]
 
-
+[^6]: This is a footnote
 
 # <a name="development-workflow"></a> Development Workflow
 
@@ -83,3 +84,4 @@ Unfolding the "Software Thinking", once you have set up the project (whereas an 
 
 * _The Art of R programming_
 * _R packages_
+* _Advanced R_
