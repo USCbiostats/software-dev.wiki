@@ -86,6 +86,20 @@ follow the instructions in the [RStudio-server](#rstudio-server) section.
 $ sudo yum install wget
 ```
 
+### Perl
+
+**What is it?**
+
+> Perl is a family of high-level, general-purpose, interpreted, dynamic programming languages. The languages in this family include Perl 5 and Perl 6. ([wiki](https://en.wikipedia.org/wiki/Perl))
+
+**How to install it**
+
+For now, we use perl to install texlive
+
+```shell
+$ sudo yum install perl perl-Digest-MD5
+```
+
 ### TexLive 2016
 
 **What is it?**
@@ -99,8 +113,10 @@ includes major TeX-related programs, macro packages, and fonts.
 1.  Download and execute the installer as follows:
 
     ```shell
-    wget http://mirror.ctan.org/systems/texlive/tlnet/install-tl-unx.tar.gz`
-    sudo ./install-tl
+    $ wget http://mirror.ctan.org/systems/texlive/tlnet/install-tl-unx.tar.gz
+    $ tar xzf install-tl-unx.tar.gz
+    $ cd ./install-tl-20170209/
+    $ sudo perl install-tl
     ```
 
 2.  Setup process, make sure you activate the option "create symlinks to standard
@@ -118,6 +134,9 @@ a philosophy professor at the University of California, Berkeley.
 
 **How to install it**
 
+Not right now, we just use the RStudio default
+
+<!--
 Can be downloaded directly from the development website https://github.com/jgm/pandoc/releases/. The current version is Pandoc 1.17.2
     
 1.  Download and install Pandoc 1.17.2 as follows
@@ -126,7 +145,7 @@ Can be downloaded directly from the development website https://github.com/jgm/p
     wget https://github.com/jgm/pandoc/releases/download/1.17.2/pandoc-1.17.2-1-amd64.deb
     sudo dpkg -i pandoc-1.17.2-1-amd64.deb
     ```
-
+-->
 ### R
 
 **What is it?**
@@ -137,24 +156,17 @@ and graphics supported by the R Foundation for Statistical Computing.
 
 **How to install it**
 
-1.  Add CRAN to the source list:
+1.  Add the following repository
 
     ```shell
-    # Add the line deb https://cloud.r-project.org/bin/linux/ubuntu trusty/
-    sudo gedit /etc/apt/sources.list
+    $ # Info from https://cran.rstudio.com/bin/linux/redhat/README
+    $ sudo rpm -Uvh https://dl.fedoraproject.org/pub/epel/epel-release-latest-7.noarch.rpm
     ```
-    
-2.  Add the server key
+
+2.  Install R
 
     ```shell
-    sudo apt-key adv --keyserver keyserver.ubuntu.com --recv-keys E084DAB9
-    ```
-    
-3.  Update the repos list and install `r-base`
-
-    ```shell
-    sudo apt-get update
-    sudo apt-get install r-base
+    $ sudo yum install R
     ```
 
 For personalizing system-wide R-sessions, type `?Rprofile` in the R terminal.
@@ -181,9 +193,8 @@ for R, a programming language for statistical computing and graphics.
 1.  Installation is as easy as typing the following commands
 
     ```shell
-    sudo apt-get install gdebi-core
-    wget https://download2.rstudio.org/rstudio-server-1.0.136-amd64.deb
-    sudo gdebi rstudio-server-1.0.136-amd64.deb
+    
+    wget sudo yum install --nogpgcheck rstudio-server-rhel-1.0.136-x86_64.rpm
     ```
     
 2.  For security, we change the access Port by editing the following file
@@ -195,10 +206,11 @@ for R, a programming language for statistical computing and graphics.
     
     This will make RStudio server to accept connections only from port 3624.
     This way, to login to RStudio server, you must type the following address
-    in your web-browser URL bar http://tobaccomp.usc.edu:3624
+    in your web-browser URL bar http://bioghost.usc.edu:3624
 
 For more information, visit the RStudio server website https://www.rstudio.com/products/rstudio/download-server/
 
+<!--
 ### Shiny server
 
 **What is it?**
@@ -264,6 +276,7 @@ programming languages.
 
 install and setup a jupyter server http://jupyter-notebook.readthedocs.io/en/latest/public_server.html
 
+-->
 
 ## Users and user groups
 
@@ -421,6 +434,7 @@ The index webpage is located as /var/www/html/index.html
 
 # Cheat Sheet
 
-| Command | Description | example |
-|---------|-------------|---------|
-`cat /etc/centos-release` | Checkout the version of the OS | see the command
+| Example | Problem | Details |
+|---------|-------------|------|
+`cat /etc/centos-release` | Checkout the version of the OS |
+`sudo yum clean all` | Cleans cached repos | Neat when trying to install something fails
