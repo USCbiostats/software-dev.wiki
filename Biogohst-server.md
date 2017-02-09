@@ -1,0 +1,426 @@
+# Introduction
+
+This document describes the current configuration of the bioghost.usc.edu server. Be advised that this document is permanently work-in-progress.
+
+# Setup
+
+The following instructions have been written for a server running [**CentOS Linux release 7.3.1611 (Core)**](https://wiki.centos.org/Manuals/ReleaseNotes/CentOS7) that
+has been registered to have an static IP/www address (see [here](https://itservices.usc.edu/registration/)).
+
+## Security
+
+<!--
+
+### SSH Access
+
+1.  In the file `/etc/ssh/sshd_config` set the options Port and `PermitRootLogin`
+    to "2436" and "no" respectively as follows
+    
+    ```shell
+    Port 22
+    ...
+    PermitRootLogin no
+    ```
+
+2.  Once you have change that, restart the ssh service as follows
+    
+    ```shell
+    sudo service ssh restart
+    ```
+    
+    You will be kicked out of the server (since originally you connected to it)
+    using the port 22. Now connect again using port 2436 instead.
+
+### Firewall UFW
+
+`ufw` (Uncomplicated firewall) should be part of ubuntu. If not, get it
+via `apt-get`. The server is restrictited to be used within the USC+ISI
+network which uses 68.181.0.0/16, 128.125.0.0/16, and 128.9.0.0/16 (ISI).
+    
+The following commands will write the required rules to restrict the access
+only via ports 2436 (ssh), 3624 (RStudio server)[^rstudioport], and 80 (website).
+
+[^rstudioport]: To change the Port thorugh which RStudio-server connects,
+follow the instructions in the [RStudio-server](#rstudio-server) section.
+
+1.  Adding rules
+    
+    ```shell
+    sudo ufw allow from 68.181.0.0/16 to any port 2436
+    sudo ufw allow from 128.125.0.0/16 to any port 2436
+    sudo ufw allow from 128.125.0.0/16 to any port 80
+    sudo ufw allow from 128.9.0.0/16 to any port 2436
+    sudo ufw allow from 128.9.0.0/16 to any port 2436
+    sudo ufw allow from 128.9.0.0/16 to any port 80
+    ```
+    
+2.  Once the rulse have been stablished, make sure you are connected to
+    USC+ISI network before activating the firewall, otherwise the server
+    will disconnect you. To activate the firewall, type:
+    
+    ```shell
+    sudo ufw enable
+    ```
+  
+### Antivirus: Sophos Antivirus
+
+1.  Download the 64-bit linux version from the following website https://software.usc.edu/antivirus/ (requires USC login) 
+
+2.  Either using `scp` or `sftp`, copy the downloaded file to the server
+
+3.  Follow the instructions in https://itservices.usc.edu/security/sophos/linux/
+
+-->
+
+## Software
+
+### wget
+
+**What is it?**
+
+> GNU Wget is a free software package for retrieving files using HTTP, HTTPS and FTP, the most widely-used Internet protocols. It is a non-interactive commandline tool, so it may easily be called from scripts, cron jobs, terminals without X-Windows support, etc. ([GNU Operating System](https://www.gnu.org/software/wget/))
+
+**How to install it**
+
+```shell
+$ sudo yum install wget
+```
+
+### TexLive 2016
+
+**What is it?**
+
+> TeX Live is a free software distribution for the TeX typesetting system that
+includes major TeX-related programs, macro packages, and fonts.
+([wiki](https://en.wikipedia.org/wiki/TeX_Live))
+
+**How to install it**
+
+1.  Download and execute the installer as follows:
+
+    ```shell
+    wget http://mirror.ctan.org/systems/texlive/tlnet/install-tl-unx.tar.gz`
+    sudo ./install-tl
+    ```
+
+2.  Setup process, make sure you activate the option "create symlinks to standard
+    directories". This will make available `pdflatex` and friends system wide.
+    
+### Pandoc
+
+**What is it?**
+
+> Pandoc is a free and open-source software document converter,
+widely used as a writing tool (especially by scholars) and as a basis
+for publishing workflows. It was originally created by John MacFarlane,
+a philosophy professor at the University of California, Berkeley.
+([wiki](https://en.wikipedia.org/wiki/Pandoc))
+
+**How to install it**
+
+Can be downloaded directly from the development website https://github.com/jgm/pandoc/releases/. The current version is Pandoc 1.17.2
+    
+1.  Download and install Pandoc 1.17.2 as follows
+
+    ```shell
+    wget https://github.com/jgm/pandoc/releases/download/1.17.2/pandoc-1.17.2-1-amd64.deb
+    sudo dpkg -i pandoc-1.17.2-1-amd64.deb
+    ```
+
+### R
+
+**What is it?**
+
+> R is a programming language and software environment for statistical computing
+and graphics supported by the R Foundation for Statistical Computing.
+([wiki](https://en.wikipedia.org/wiki/R_(programming_language)))
+
+**How to install it**
+
+1.  Add CRAN to the source list:
+
+    ```shell
+    # Add the line deb https://cloud.r-project.org/bin/linux/ubuntu trusty/
+    sudo gedit /etc/apt/sources.list
+    ```
+    
+2.  Add the server key
+
+    ```shell
+    sudo apt-key adv --keyserver keyserver.ubuntu.com --recv-keys E084DAB9
+    ```
+    
+3.  Update the repos list and install `r-base`
+
+    ```shell
+    sudo apt-get update
+    sudo apt-get install r-base
+    ```
+
+For personalizing system-wide R-sessions, type `?Rprofile` in the R terminal.
+The following R packages are installed (besides the default ones):
+    
+*   For reporting: knitr, rmarkdown, texreg, shiny
+*   For SNA: statnet, sna, igraph, RSiena, netdiffuseR
+*   Others: dplyr, ggplot2, Rcpp, RcppArmadillo, AER, microbenchmark, ape,
+    devtools, readxl, roxygen2, testtha, tm, stringr, xml2
+
+For more information, visit the "Ubuntu Packages for R" section in the R-project
+website: https://cran.r-project.org/bin/linux/ubuntu/README.html
+
+### RStudio-server
+
+**What is it?**
+
+> RStudio is a free and open-source integrated development environment (IDE)
+for R, a programming language for statistical computing and graphics.
+([wiki](https://en.wikipedia.org/wiki/RStudio)))
+
+**How to install it**
+
+1.  Installation is as easy as typing the following commands
+
+    ```shell
+    sudo apt-get install gdebi-core
+    wget https://download2.rstudio.org/rstudio-server-1.0.136-amd64.deb
+    sudo gdebi rstudio-server-1.0.136-amd64.deb
+    ```
+    
+2.  For security, we change the access Port by editing the following file
+    `/etc/rstudio/rserver.conf`. Just add/replace the following line
+    
+    ```shell
+    www-port=3624
+    ```
+    
+    This will make RStudio server to accept connections only from port 3624.
+    This way, to login to RStudio server, you must type the following address
+    in your web-browser URL bar http://tobaccomp.usc.edu:3624
+
+For more information, visit the RStudio server website https://www.rstudio.com/products/rstudio/download-server/
+
+### Shiny server
+
+**What is it?**
+
+> A web application framework for R. Turn your analyses into interactive web
+applications. No HTML, CSS, or JavaScript knowledge required
+([Shiny website](https://shiny.rstudio.com/))
+
+**How to install it**
+
+1.  Install the Shiny package in R
+
+    ```shell
+    sudo su - -c "R -e \"install.packages('shiny', repos='https://cran.rstudio.com/')\""
+    ```
+    
+2.  Type the following commands
+
+    ```shell
+    sudo apt-get install gdebi-core
+    wget https://download3.rstudio.org/ubuntu-12.04/x86_64/shiny-server-1.5.1.834-amd64.deb
+    sudo gdebi shiny-server-1.5.1.834-amd64.deb
+    ```
+    
+3.  In the file `/etc/shiny-server/shiny-server.conf`, change the port from
+    3838 (the default), to 3000. 
+
+    ```shell
+    ...
+    listen 3000
+    ...
+    ```
+    
+To test the server, type the following `sudo shiny-server &` and go to the
+following address http://tobaccomp.usc.edu:3000/sample-apps/hello/. You
+should be able to see an interactive website.
+
+For more information, visit the Shiny-server website 
+https://www.rstudio.com/products/shiny/download-server/
+
+### Anaconda
+
+**What is it?**
+
+> Anaconda ("Anaconda Distribution") is a free, easy-to-install package manager,
+environment manager, Python distribution, and collection of over 720 open source
+packages with free community support.
+([Anaconda website](https://docs.continuum.io/))
+
+**How to install it**
+
+install anaconda https://docs.continuum.io/anaconda/install
+
+### Jupyter
+
+**What is it?**
+
+> Open source, interactive data science and scientific computing across over 40
+programming languages.
+([jupyter website](http://jupyter.org/index.html))
+
+**How to install it**
+
+install and setup a jupyter server http://jupyter-notebook.readthedocs.io/en/latest/public_server.html
+
+
+## Users and user groups
+
+
+
+There are two user groups that are set up in the server: `sudo` (system
+administrators), and `rpkgs` (R packages administrators). The `sudo` group
+is part of the OS, so we just need to create the `rpkgs` group as follows:
+
+```shell
+addgroup rpkgs
+```
+
+To add members to a particular group, `user1` to `rpkgs` for example, we just need to enter
+
+```shell
+sudo usermod -G rpkgs -a user1
+```
+
+
+
+### sudo
+
+Currently, the following users are part of the `sudo` group, from HBR:
+
+*   vegayon
+*   karhaich
+*   chudanie
+
+From ISI
+
+*   emiliofe
+*   bessi
+
+### rkpgs 
+
+Owners of the `/usr/lib/R/site-library` dir. These users can install Rpackages
+system wide, so they have read/write that folder. `rpkgs` users are:
+
+*   vegayon
+*   stepharp
+*   karhaich
+
+# Commands cheat sheet
+
+## R CMD
+
+You can send batch jobs to R via command line in two ways:
+
+1.  Using the `R CMD BATCH`. Its syntax is
+
+    ```sh
+    $ R CMD BATCH -- myjob.R myjob.Rout &
+    ```
+    
+    Where `myjob.Rout` is a plain text file which dumps the output from `myjob.R`.
+
+2.  Using `Rscript`. Its syntax is
+
+    ```sh
+    $ Rscript myjob.R > myjob.Rout &
+    ```
+
+    Follows the same logic as the previous method, with the difference that not everything is printed
+    
+## Users management
+
+```sh
+# Add user
+adduser [username]
+
+# Add group
+addgroup [groupname]
+
+# Add user to a group
+sudo usermod -G[groupname] -a [username]
+```
+
+## File management
+
+```sh
+# Change owner ship
+chown [user][:groupname]
+```
+
+sudo chown -R www-data:www-data /srv/www
+sudo chmod -R g+w /srv/www
+
+## Parallel 
+
+Setup
+
+1.  Use `ssh-keygen` to create private and public keys in the client,
+    
+    ```sh
+    $ ssh-keygen -t rsa
+    ```
+    
+2.  Use `ssh-copy-id` to send a copy of the public key to the server
+
+    ```sh
+    $ ssh-copy-id -p 2436 vegayon@vega2.usc.edu
+    ```
+
+    Will prompt you asking for password. After that you won't be needing it since
+    from this machine you'll be able to connect simply using `ssh -p 2436 vegayon@vega2.usc.edu`
+
+3.  In ufw add the following rules needed for R to create a con with localhost:
+
+    ```sh
+    Anywhere                   ALLOW       127.0.0.1
+    2436                       ALLOW       128.125.0.0/16
+    2436                       ALLOW       68.181.0.0/16
+    ```
+    
+4.  From R run
+
+    ```r
+    > cl <- makePSOCKcluster(rep('vega2.usc.edu',4), user='vegayon', rshcmd='ssh -p2436')
+    ```
+    
+    and voila!
+    
+5.  Further, we can make this shorter. Changing the file `/etc/ssh/ssh_config`,
+    we can add the line `Port 2436` to make the default outgoing connection to
+    2436. And then we can write:
+    
+    ```r
+    > cl <- makePSOCKcluster(rep('vegayon@vega2.usc.edu',4))
+    ```
+    
+    In the case that you use your desktop or other computer as a server, it is wise
+    to pass the argument `master` to the function `makePSOCKcluster`. This because
+    usually, while you may have your computer connected to the network working as a
+    server, R uses the name of your computer as default for the `master`, hence,
+    instead of passing the argument `MASTER=vegayon.usc.edu` (for example), it passes
+    `MASTER=george-computer` (which is the name of my computer). A more concrete
+    example:
+    
+    
+    ```r
+    > cl <- makePSOCKcluster(rep('george@vegayon.usc.edu',4), master="vegayon.usc.edu")
+    ```
+    
+    That works, while the following may not
+    
+    
+    ```r
+    > cl <- makePSOCKcluster(rep('george@vegayon.usc.edu',4))
+    ```
+
+# Website
+
+The index webpage is located as /var/www/html/index.html
+
+# Cheat Sheet
+
+| Command | Description | example |
+|---------|-------------|---------|
+`cat /etc/centos-release` | Checkout the version of the OS | see the command
