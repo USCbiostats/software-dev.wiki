@@ -8,5 +8,5 @@
 # Bioghost Server
 
 1.  [Introduction](Biogohst-server#introduction)
-2.  [Setup](Biogohst-server#Setup)
-3.  [Cheat Sheet](Biogohst-server#Cheat-Sheet)
+2.  [Setup](Biogohst-server#setup)
+3.  [Cheat Sheet](Biogohst-server#cheat-sheet)
