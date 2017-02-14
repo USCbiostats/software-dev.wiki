@@ -216,6 +216,16 @@ for R, a programming language for statistical computing and graphics.
     $ sudo firewall-cmd --reload
     ```
 
+4.  Finally, in order to make sure the login is smooth, we need to copy
+    the pam login profile of the system to rstudio's
+
+    ```shell
+    $ sudo cp /etc/pam.d/login /etc/pam.d/rstudio
+    $ sudo rstudio-server restart
+    ```
+
+    This solution was posted [here](https://support.rstudio.com/hc/en-us/community/posts/200656406-Getting-RServer-to-work), in the RStudio blog.
+
 For more information, visit the RStudio server website https://www.rstudio.com/products/rstudio/download-server/
 
 <!--
@@ -448,3 +458,4 @@ The index webpage is located as /var/www/html/index.html
 `sudo yum clean all` | Cleans cached repos | Neat when trying to install something fails |
 `sudo firewall-cmd --zone=public --add-port=3624/tcp --permanent` | Open port 3624 in zone "public" |
 `firewall-cmd --get-active-zones` | List active zones in the firewall
+`sudo cat /var/log/messages` | Show system log
