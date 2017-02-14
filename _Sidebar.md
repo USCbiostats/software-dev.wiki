@@ -1,9 +1,9 @@
 # Coding Standards
 
-1.  [Coding Standards](#coding-standards)
-2.  [Software Thinking](#software-thinking)
-3.  [Development Workflow](#development-workflow)
-4.  [Misc](#misc)
+1.  [Coding Standards](Home#coding-standards)
+2.  [Software Thinking](Home#software-thinking)
+3.  [Development Workflow](Home#development-workflow)
+4.  [Misc](Home#misc)
 
 # Bioghost Server
 
