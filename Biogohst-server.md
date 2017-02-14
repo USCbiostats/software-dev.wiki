@@ -146,6 +146,17 @@ Can be downloaded directly from the development website https://github.com/jgm/p
     sudo dpkg -i pandoc-1.17.2-1-amd64.deb
     ```
 -->
+
+### mlocate
+
+**What is it?**
+
+**How to install it**
+
+```shell
+$ sudo yum install mlocate
+```
+
 ### R
 
 **What is it?**
@@ -248,6 +259,53 @@ simplify common tasks. ([GitHub website of the project](https://github.com/hadle
     > install.packages("devtools")
     ```
 
+### The `roxygen2` package
+
+**What is it?**
+
+
+
+**How to install it**
+
+1.  It requires the `xml2` R-package, which requires the `libxml2-devel` library
+    `sudo yum install libxml2-devel`
+
+2.  Once the dependencies are install, each user can install it's own copy of `devtools
+    by typing
+    
+    ```R
+    > install.packages("roxygen2")
+    ```
+
+### The `rgl` package
+
+**What is it?**
+
+**How to install it**
+
+Currently, while the package's installation process is successful, creating rgl
+devices is not possible at the time due to issues with X11 (needs to be resolved).
+For now, here are the instructions to install rgl.
+
+1.  To install rgl, we need some extra libraries:
+    
+    ```shell
+    $ sudo yum install xauth
+    ```
+
+2.  Once the dependencies are install, each user can install it's own copy of `devtools
+    by typing
+    
+    ```R
+    > install.packages("rgl")
+    ```
+
+3.  http://linuxtoolkit.blogspot.com/2015/10/libgl-error-unable-to-load-driver.html
+    
+    ```shell
+    $ sudo yum install mesa-libGLU*.i686 mesa-libGLU*.x86_64
+
+More information go to the package's [README](https://cran.r-project.org/web/packages/rgl/README) file
 
 <!--
 ### Shiny server
