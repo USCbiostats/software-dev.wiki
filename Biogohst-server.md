@@ -206,7 +206,15 @@ for R, a programming language for statistical computing and graphics.
     
     This will make RStudio server to accept connections only from port 3624.
     This way, to login to RStudio server, you must type the following address
-    in your web-browser URL bar http://bioghost.usc.edu:3624
+    in your web-browser URL bar http://bioghost.usc.edu:3624, but first, we
+    need to open port 3624
+
+3.  To open a port in CentOS 7, we do the following
+
+    ```shell
+    $ sudo firewall-cmd --zone=public --add-port=3624/tcp --permanent
+    $ sudo firewall-cmd --reload
+    ```
 
 For more information, visit the RStudio server website https://www.rstudio.com/products/rstudio/download-server/
 
@@ -437,4 +445,6 @@ The index webpage is located as /var/www/html/index.html
 | Example | Problem | Details |
 |---------|-------------|------|
 `cat /etc/centos-release` | Checkout the version of the OS |
-`sudo yum clean all` | Cleans cached repos | Neat when trying to install something fails
+`sudo yum clean all` | Cleans cached repos | Neat when trying to install something fails |
+`sudo firewall-cmd --zone=public --add-port=3624/tcp --permanent` | Open port 3624 in zone "public" |
+`firewall-cmd --get-active-zones` | List active zones in the firewall
