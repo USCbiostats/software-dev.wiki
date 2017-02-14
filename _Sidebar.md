@@ -7,4 +7,4 @@
 
 # Bioghost Server
 
-1.  [Config](#Biogohst-server)
+1.  [Config](Biogohst-server#introduction)
