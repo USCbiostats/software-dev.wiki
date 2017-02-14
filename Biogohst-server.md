@@ -228,6 +228,27 @@ for R, a programming language for statistical computing and graphics.
 
 For more information, visit the RStudio server website https://www.rstudio.com/products/rstudio/download-server/
 
+### The `devtools` R package
+
+**What is it?**
+
+> The aim of devtools is to make package development easier by providing R functions that
+simplify common tasks. ([GitHub website of the project](https://github.com/hadley/devtools))
+
+**How to install it**
+
+1.  For the `curl` package, run libcurl-devel `sudo yum install libcurl-devel`
+
+2.  For the `openssl` and `git2r` packages, run `sudo yum install openssl-devel`
+    
+    Once the dependencies are install, each user can install it's own copy of `devtools
+    by typing
+    
+    ```R
+    > install.packages("devtools")
+    ```
+
+
 <!--
 ### Shiny server
 
