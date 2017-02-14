@@ -303,9 +303,11 @@ For now, here are the instructions to install rgl.
 3.  http://linuxtoolkit.blogspot.com/2015/10/libgl-error-unable-to-load-driver.html
     
     ```shell
-    $ sudo yum install mesa-libGLU*.i686 mesa-libGLU*.x86_64
+    $ sudo yum install mesa-libGL-devel mesa-libGLU-devel libpng-devel
+    ```
 
 More information go to the package's [README](https://cran.r-project.org/web/packages/rgl/README) file
+
 
 <!--
 ### Shiny server
