@@ -157,6 +157,19 @@ Can be downloaded directly from the development website https://github.com/jgm/p
 $ sudo yum install mlocate
 ```
 
+### qpdf
+
+**What is it?**
+
+> QPDF is a command-line program that does structural, content-preserving transformations on PDF files.
+[project's website](http://qpdf.sourceforge.net/)
+
+**How to install it**
+
+```shell
+$ sudo yum install qpdf
+```
+
 ### R
 
 **What is it?**
