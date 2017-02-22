@@ -321,6 +321,18 @@ For now, here are the instructions to install rgl.
 
 More information go to the package's [README](https://cran.r-project.org/web/packages/rgl/README) file
 
+### net-tools
+
+**What is it?**
+
+I use it to check the ports usage: `netstat -anp | grep 3624` will list the connections that are using port 3624. 
+
+**How to install it**
+
+```shell
+$ sudo yum install net-tools
+```
+
 
 <!--
 ### Shiny server
@@ -362,6 +374,15 @@ should be able to see an interactive website.
 
 For more information, visit the Shiny-server website 
 https://www.rstudio.com/products/shiny/download-server/
+
+What to do when RStudio server says `rserver[23961]: ERROR system error 98 (Address already in use); OCCURRED AT: rstudio::core::Error rstudio::core::http::initTcpIpAcceptor(rstudio::core::http::SocketAcce...`
+
+```shell
+$ sudo rstudio-server stop
+$ ps -aux | grep rserver
+$ sudo kill -9 [pid]
+$ sudo rstudio-server start
+```
 
 ### Anaconda
 
