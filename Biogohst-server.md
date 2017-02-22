@@ -252,6 +252,15 @@ for R, a programming language for statistical computing and graphics.
 
 For more information, visit the RStudio server website https://www.rstudio.com/products/rstudio/download-server/
 
+What to do when RStudio server says `rserver[23961]: ERROR system error 98 (Address already in use); OCCURRED AT: rstudio::core::Error rstudio::core::http::initTcpIpAcceptor(rstudio::core::http::SocketAcce...`
+
+```shell
+$ sudo rstudio-server stop
+$ ps -aux | grep rserver
+$ sudo kill -9 [pid]
+$ sudo rstudio-server start
+```
+
 ### The `devtools` R package
 
 **What is it?**
@@ -375,14 +384,7 @@ should be able to see an interactive website.
 For more information, visit the Shiny-server website 
 https://www.rstudio.com/products/shiny/download-server/
 
-What to do when RStudio server says `rserver[23961]: ERROR system error 98 (Address already in use); OCCURRED AT: rstudio::core::Error rstudio::core::http::initTcpIpAcceptor(rstudio::core::http::SocketAcce...`
 
-```shell
-$ sudo rstudio-server stop
-$ ps -aux | grep rserver
-$ sudo kill -9 [pid]
-$ sudo rstudio-server start
-```
 
 ### Anaconda
 
