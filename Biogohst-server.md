@@ -74,6 +74,20 @@ follow the instructions in the [RStudio-server](#rstudio-server) section.
 
 ## Software
 
+### valgrind
+
+**What is it?**
+
+> Valgrind is an instrumentation framework for building dynamic analysis tools. There are Valgrind tools that can automatically detect many memory management and threading bugs, and profile your programs in detail. (valgrind.org)
+
+We use it mostly to check memory leaks in R packages when running `R CMD check --use-valgrind`
+
+**How to install it**
+
+```shell
+$ sudo yum install valgrind
+```
+
 ### wget
 
 **What is it?**
