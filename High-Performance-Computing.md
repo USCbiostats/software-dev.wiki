@@ -1,4 +1,4 @@
-I figured that having a page dedicated to HPC might be a good thing. Here are some stuff that I find interesting/useful that should be take in consideration when writing HPC code. Most of this is related to R (thou)
+I figured that having a page dedicated to HPC might be a good thing. Here are some stuff that I find interesting/useful that should be take in consideration when writing HPC code. Most of this is related to R (though)
 
 *   OpenMP: Mostly useful for `for` loops. Support for iterator is sort of reduced, but, if the code blocks
     have a significant number of computation happening, then it might be useful. Otherwise you may actually step
