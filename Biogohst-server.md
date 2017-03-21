@@ -266,12 +266,18 @@ for R, a programming language for statistical computing and graphics.
 
 For more information, visit the RStudio server website https://www.rstudio.com/products/rstudio/download-server/
 
-What to do when RStudio server says `rserver[23961]: ERROR system error 98 (Address already in use); OCCURRED AT: rstudio::core::Error rstudio::core::http::initTcpIpAcceptor(rstudio::core::http::SocketAcce...`
+**Troubleshooting**
+
+What to do when RStudio server says 
+
+```shell
+rserver[23961]: ERROR system error 98 (Address already in use); OCCURRED AT: rstudio::core::Error rstudio::core::http::initTcpIpAcceptor(rstudio::core::http::SocketAcce...
+```
 
 ```shell
 $ sudo rstudio-server stop
 $ ps -aux | grep rserver
-$ sudo kill -9 [pid]
+$ sudo kill -9 [pid] # Or you can kill them all with sudo killall -9 rserver
 $ sudo rstudio-server start
 ```
 
