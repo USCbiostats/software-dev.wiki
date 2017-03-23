@@ -1013,7 +1013,7 @@ No big speed gains... but at least you know how to use it now :)!
 *   [Using the foreach package](https://cran.r-project.org/web/packages/foreach/vignettes/foreach.pdf)
 *   [32 OpenMP traps for C++ developers](https://software.intel.com/en-us/articles/32-openmp-traps-for-c-developers)
 *   [The OpenMP API specification for parallel programming](http://www.openmp.org/)
-*   ['openmp' tag in Rcpp gallery](gallery.rcpp.org/tags/openmp/)
+*   ['openmp' tag in Rcpp gallery](http://gallery.rcpp.org/tags/openmp/)
 *   [OpenMP tutorials and articles](http://www.openmp.org/resources/tutorials-articles/)
 
 For more, checkout the [CRAN Task View on HPC](https://cran.r-project.org/web/views/HighPerformanceComputing.html)
