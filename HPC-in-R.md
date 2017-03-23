@@ -6,12 +6,14 @@ Original version From: **The "Happy Scientist" Semminar Series #5 A brief introd
 
 1.  High-Performance: An overview 
     
-2.  [Parallel computing in R](HPC-in-R#parallel-computing-int-r)
+2.  [Parallel computing in R](HPC-in-R#parallel-computing-in-r)
     
 3.  Examples:
     
     a.  [parallel](HPC-in-R#parallel)
+    
     b.  [iterators+foreach](HPC-in-R#foreach)
+    
     c.  [RcppArmadillo + OpenMP](HPC-in-R#rcpparmadillo-and-openmp)
 
 
