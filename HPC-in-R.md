@@ -1,12 +1,10 @@
-# The "Happy Scientist" Semminar Series #5<br>A brief introduction to using R for high-performance computing
-<par><table style="text-align:center;width:100%"><tr><td>George Vega Yon</td><td>Garrett Weaver</td></tr><tr><td>vegayon@usc.edu</td><td>gmweaver@usc.edu</tb></tr></table></par>  
-<br>Department of Preventive Medicine<br>March 23, 2017  
+Original version From: **The "Happy Scientist" Semminar Series #5 A brief introduction to using R for high-performance computing** (George Vega Yon and Garrett Weaver)
 
 
 
 ## Agenda
 
-1.  High-Performance: An overview
+1.  High-Performance: An overview [(jump)](HPC-in-R#rcpparmadillo+openmp)
     
 2.  Parallel computing in R
     
@@ -231,15 +229,13 @@ ans0 - ans1 # A matrix of zeros
 stopCluster(cl)
 ```
 
-## parallel example 2: Simulating $\pi$
+## <a name="parallel-example-1"></a></parallel example 2: Simulating $\pi$
 
 
 *   We know that $\pi = \frac{A}{r^2}$. We approximate it by randomly adding
     points $x$ to a square of size 2 centered at the origin.
 
 *   So, we approximate $\pi$ as $\Pr\{\|x\| \leq 1\}\times 2^2$
-
-<img src="presentation_files/figure-slidy/unnamed-chunk-4-1.jpeg" width="300px" height="300px" />
 
 The R code to do this
 
@@ -257,7 +253,7 @@ pisim <- function(i, nsim) {  # Notice we don't use the -i-
 }
 ```
 
-## parallel example 2: Simulating $\pi$ (cont.)
+## <a name="parallel-example-2"></a>parallel example 2: Simulating $\pi$ (cont.)
 
 
 ```r
@@ -301,7 +297,7 @@ stopCluster(cl)
 ```
 
 
-## The 'foreach' package
+## <a name="foreach"></a>The 'foreach' package
 
 * The 'foreach' package provides a looping construct to execute R code repeatedly in parallel
 
@@ -522,7 +518,7 @@ foreach_sumLog2 <- foreach(i = 1:length(myNumbers), .combine = 'c') %dopar% sumL
 
     + The overhead due to data communication with the cores
 
-## An aside: foreach + iterators
+## <a name="foreach+iterators"></a>An aside: foreach + iterators
 
 * The 'iterators' package provides tools for iterating over a number of different data types
 
@@ -732,7 +728,7 @@ rf_par <- foreach(ntree = rep(500, 10), .combine = combine, .packages = "randomF
 
 
 
-## RcppArmadillo and OpenMP
+## <a name="rcpparmadillo+openmp"></a>RcppArmadillo and OpenMP
 
 *   Friendlier than [**RcppParallel**](http://rcppcore.github.io/RcppParallel/)...
     at least for 'I-use-Rcpp-but-don't-actually-know-much-about-C++' users (like myself!).
