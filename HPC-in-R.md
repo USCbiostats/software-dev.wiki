@@ -4,15 +4,15 @@ Original version From: **The "Happy Scientist" Semminar Series #5 A brief introd
 
 ## Agenda
 
-1.  High-Performance: An overview [(jump)](HPC-in-R#rcpparmadillo+openmp)
+1.  High-Performance: An overview 
     
-2.  Parallel computing in R
+2.  [Parallel computing in R](HPC-in-R#parallel-computing-int-r)
     
 3.  Examples:
     
-    a.  parallel
-    b.  iterators+foreach
-    c.  RcppArmadillo + OpenMP
+    a.  [parallel](HPC-in-R#parallel)
+    b.  [iterators+foreach](HPC-in-R#foreach)
+    c.  [RcppArmadillo + OpenMP](HPC-in-R#rcpparmadillo-and-openmp)
 
 
 
@@ -70,7 +70,7 @@ Loosely, from R's perspective, we can think of HPC in terms of two, maybe three 
 </div>
 
 
-## Parallel computing in R
+## <a name="parallel-computing-in-r"></a>Parallel computing in R
 
 While there are several alternatives (just take a look at the
 [High-Performance Computing Task View](https://cran.r-project.org/web/views/HighPerformanceComputing.html)),
@@ -105,7 +105,7 @@ programmer not to worry about parallelization, e.g. such as
 [**gpuR**](https://cran.r-project.org/package=gpuR) for Matrix manipulation using
 GPU.
 
-## Parallel workflow
+## <a name="parallel-workflow"></a>Parallel workflow
 
 1.  Create a cluster:
     
@@ -229,7 +229,7 @@ ans0 - ans1 # A matrix of zeros
 stopCluster(cl)
 ```
 
-## <a name="parallel-example-1"></a></parallel example 2: Simulating $\pi$
+## parallel example 2: Simulating $\pi$
 
 
 *   We know that $\pi = \frac{A}{r^2}$. We approximate it by randomly adding
@@ -253,7 +253,7 @@ pisim <- function(i, nsim) {  # Notice we don't use the -i-
 }
 ```
 
-## <a name="parallel-example-2"></a>parallel example 2: Simulating $\pi$ (cont.)
+## parallel example 2: Simulating $\pi$ (cont.)
 
 
 ```r
@@ -518,7 +518,7 @@ foreach_sumLog2 <- foreach(i = 1:length(myNumbers), .combine = 'c') %dopar% sumL
 
     + The overhead due to data communication with the cores
 
-## <a name="foreach+iterators"></a>An aside: foreach + iterators
+## An aside: foreach + iterators
 
 * The 'iterators' package provides tools for iterating over a number of different data types
 
@@ -728,7 +728,7 @@ rf_par <- foreach(ntree = rep(500, 10), .combine = combine, .packages = "randomF
 
 
 
-## <a name="rcpparmadillo+openmp"></a>RcppArmadillo and OpenMP
+## <a name="rcpparmadillo-and-openmp"></a>RcppArmadillo and OpenMP
 
 *   Friendlier than [**RcppParallel**](http://rcppcore.github.io/RcppParallel/)...
     at least for 'I-use-Rcpp-but-don't-actually-know-much-about-C++' users (like myself!).
