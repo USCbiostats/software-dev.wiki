@@ -107,7 +107,7 @@ programmer not to worry about parallelization, e.g. such as
 [**gpuR**](https://cran.r-project.org/package=gpuR) for Matrix manipulation using
 GPU.
 
-## <a name="parallel-workflow"></a>Parallel workflow
+## <a name="parallel"></a>Parallel workflow
 
 1.  Create a cluster:
     
