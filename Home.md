@@ -45,7 +45,7 @@ And that's it! Currently, the wiki is divided in the following sections:
     } else {
         ...
     }
-```
+    ```
 
 ## Variable/Objects names
 
@@ -53,10 +53,6 @@ And that's it! Currently, the wiki is divided in the following sections:
 2. Whenever possible, use informative names, e.g. `loglike` instead of `var1`
 
 # <a name="software-thinking"></a> Software Thinking
-
-ABCDE[^6]
-
-[^6]: This is a footnote
 
 # <a name="development-workflow"></a> Development Workflow
 
