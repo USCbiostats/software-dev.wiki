@@ -362,6 +362,20 @@ I use it to check the ports usage: `netstat -anp | grep 3624` will list the conn
 $ sudo yum install net-tools
 ```
 
+### The `rjags` R package
+
+**What is it?**
+
+**How to install it**
+
+1.  Install the jags and jags-dev packages in the OS:
+    
+    ```shell
+    $ sudo rpm -Uhv http://download.opensuse.org/repositories/home:/cornell_vrdc/CentOS_7/x86_64/jags4-4.1.0-65.2.x86_64.rpm
+    $ sudo rpm -Uhv http://download.opensuse.org/repositories/home:/cornell_vrdc/CentOS_7/x86_64/jags4-devel-4.1.0-65.2.x86_64.rpm
+    ```
+
+2.  Then, install the R package using `install.packages("rjags")`.
 
 <!--
 ### Shiny server
