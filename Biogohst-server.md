@@ -380,6 +380,36 @@ $ sudo yum install net-tools
 
 2.  Then, install the R package using `install.packages("rjags")`.
 
+
+### Apache HTTP Server
+
+**What is it?**
+
+> is free and open-source cross-platform web server software, released under the terms of Apache License 2.0. Apache is developed and maintained by an open community of developers under the auspices of the Apache Software Foundation (Apache at [Wiki](https://en.wikipedia.org/wiki/Apache_HTTP_Server))
+
+**How to install it**
+
+1.  Install httpd
+    
+    ```
+    $ sudo yum -y install httpd
+    ```
+
+2.  Start and enable the service
+
+    ```shell
+    $ sudo systemctl start httpd
+    $ sudo systemctl enable httpd.service
+    ```
+
+3.  Setting up the firewall (adding port 80, http)
+    
+    ```shell
+    $ sudo firewall-cmd --permanent --add-port=80
+    ```
+
+The webserver should show a default website when following http://bioghost.usc.edu. The default can be modified in `/var/www/html/`
+
 <!--
 ### Shiny server
 
