@@ -7,13 +7,11 @@ In order to solve this, it is necesary to have different `src/Makevars` file dep
 
 [Autoconf](https://www.gnu.org/software/autoconf/autoconf.html) is "an extensible package of M4 macros that produce shell scripts to automatically configure software source code packages". Among the (cool) things that we can use it for is creating tailored `src/Makevars` files (and furthermore, any other files... even R/*.r source code can be modified with this, just take a look at [Writing R Extensions](https://cran.r-project.org/doc/manuals/r-devel/R-exts.html#Configure-and-cleanup)). The workflow of `R CMD`+autoconf follows:
 
-1.  Calling `autoconf` will use the `configure.ac` file (which I'll show later) to create the `configure` executable file.
+1.  The `configure` file is executed and performs the requested checks (like having OpenMP) and modifies/creates the configuration files that will be used to compile the package, like `src/Makevars`, `src/makefile`, etc. Furthermore, it can use "templates" to create such files, which have the suffix `.in`, for example, `src/Makevars.in`.
 
-2.  The `configure` file is executed and performs the requested checks (like having OpenMP) and modifies/creates the configuration files that will be used to compile the package, like `src/Makevars`, `src/makefile`, etc. Furthermore, it can use "templates" to create such files, which have the suffix `.in`, for example, `src/Makevars.in`.
+2.  `R CMD` will compile the package using all the inputs (`src/Makevars`, `src/makefile`) that were created, and
 
-3.  `R CMD` will compile the package using all the inputs (`src/Makevars`, `src/makefile`) that were created, and
-
-4.  In the case of `R CMD build`, `R CMD` will call `cleanup` (they require you to do so) to remove the `config.*` files and `src/Makevars` so these are not shipped with the package file.
+3.  In the case of `R CMD build`, `R CMD` will call `cleanup` (they require you to do so) to remove the `config.*` files and `src/Makevars` so these are not shipped with the package file.
 
 The next section describes the files that you need to include in your project to set it up using `RcppArmadillo` with OpenMP support depending on whether it is available with the compiler. This example is from the R package [netdiffuseR](https://github.com/USCCANA/netdiffuseR).
 
@@ -116,6 +114,8 @@ In order to use `autoconf` to optionally include OpenMP with your R package, you
     #!/bin/sh
     rm -f config.* src/Makevars
     ```
+
+Once you have all these files in order, you have to run `autoconf` so that the `configure` file is created
 
 Finally, if you happen to use travis.yml, you need to specify a more modern distribution so that RcppArmadillo can built with a more modern compiler. In order to do so, put the `dist: trusty` option in the yml file. Here is an example travis file from netdiffuseR:
 
