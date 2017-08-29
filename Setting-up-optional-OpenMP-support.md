@@ -115,9 +115,13 @@ In order to use `autoconf` to optionally include OpenMP with your R package, you
     rm -f config.* src/Makevars
     ```
 
-Once you have all these files in order, you have to run `autoconf` so that the `configure` file is created
+Once you have all these files in order, you have to run `autoconf` so that the `configure` file is created, i.e.
 
-Finally, if you happen to use travis.yml, you need to specify a more modern distribution so that RcppArmadillo can built with a more modern compiler. In order to do so, put the `dist: trusty` option in the yml file. Here is an example travis file from netdiffuseR:
+```shell
+$ autoconf
+```
+
+If you happen to use travis.yml, you need to specify a more modern distribution so that RcppArmadillo can built with a more modern compiler. In order to do so, put the `dist: trusty` option in the yml file. Here is an example travis file from netdiffuseR:
 
 ```yml
 dist: trusty
@@ -149,10 +153,6 @@ r_packages:
   - igraph
   - survival
 
-
-before_install:
-  - if [ $TRAVIS_OS_NAME == "osx" ]; then curl -O http://r.research.att.com/libs/gfortran-4.8.2-darwin13.tar.bz2 && sudo tar fvxz gfortran-4.8.2-darwin13.tar.bz2 -C /; rm gfortran-4.8.2-darwin13.tar.bz2 ; fi
-
 after_success:
   - if [ $TRAVIS_OS_NAME == "linux" ]; then Rscript -e 'covr::codecov()'; fi
 
@@ -164,6 +164,9 @@ notifications:
     on_success: change
     on_failure: change
 ```
+
+
+Finally, you'll need to add/keep the following files to your repository: `configure`, `configure.ac`, `src/Makevars.in`, `src/Makevars.win`, and `cleanup`. Otherwise you'll find yourself scratching your head and asking why is travis failing... belive me.
 
 # See also
 
