@@ -410,6 +410,21 @@ $ sudo yum install net-tools
 
 The webserver should show a default website when following http://bioghost.usc.edu. The default can be modified in `/var/www/html/`
 
+
+### autoconf
+
+**What is it?**
+
+> Autoconf is an extensible package of M4 macros that produce shell scripts to automatically configure software source code packages. These scripts can adapt the packages to many kinds of UNIX-like systems without manual user intervention. Autoconf creates a configuration script for a package from a template file that lists the operating system features that the package can use, in the form of M4 macro calls. (autoconf [website](https://www.gnu.org/software/autoconf/autoconf.html))
+
+
+
+**How to install it**
+
+```shell
+$ sudo yum install autoconf
+```
+
 <!--
 ### Shiny server
 
