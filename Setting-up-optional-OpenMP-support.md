@@ -164,3 +164,11 @@ notifications:
     on_success: change
     on_failure: change
 ```
+
+# See also
+
+*  The RcppArmadillo [configure.ac](https://github.com/RcppCore/RcppArmadillo/blob/dcc8d474446aacabbb13813ee7da4636eeeee450/configure.ac) file
+
+*  The netdiffuseR [configure.ac](https://github.com/USCCANA/netdiffuseR/blob/98020e28dce5fd8cbabd497eb7fbf99be3ec0e2e/configure.ac) file.
+
+* The aphylo [configure.ac]() file.
