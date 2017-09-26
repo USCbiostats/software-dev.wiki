@@ -104,3 +104,5 @@ microbenchmark::microbenchmark(
 # vector with 10 elements a million of times.
 */
 ```
+
+Take a look at http://gallery.rcpp.org/articles/rcpp-serialization/
