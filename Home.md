@@ -71,10 +71,19 @@ Unfolding the "Software Thinking", once you have set up the project (whereas an 
 
 ## R-packages
 
+For R package development
+
 *   [`devtools`](https://github.com/hadley/devtools#devtools): An R package for package developers.
 *   [`roxygen`](https://github.com/klutometis/roxygen#roxygen2): For documenting functions.
 *   [`testthat`](https://github.com/hadley/testthat#testthat): For making testing fun.
 *   [`codecov`](https://github.com/jimhester/covr#covr): To track the code coverage.
+
+For reproducible research
+
+*   [`ProjectTemplate`](http://projecttemplate.net/) A complete workflow for reproducible research.
+*   [`represtools`](https://CRAN.R-project.org/package=represtools) An alternative to ProjectTemplate.
+*   [`CodeDepends`](https://CRAN.R-project.org/package=CodeDepends) Analyzes your code to see dependencies.
+*   [`reproducible`](https://github.com/PredictiveEcology/reproducible) An alternative to ProjectTemplate.
 
 ## More references
 
