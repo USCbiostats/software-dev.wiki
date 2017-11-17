@@ -411,6 +411,40 @@ $ sudo yum install net-tools
 The webserver should show a default website when following http://bioghost.usc.edu. The default can be modified in `/var/www/html/`
 
 
+### shiny-server
+
+**What is it?**
+
+> Shiny is an R package that makes it easy to build interactive web apps straight from R. You can host standalone apps on a webpage or embed them in R Markdown documents or build dashboards. You can also extend your Shiny apps with CSS themes, htmlwidgets, and JavaScript actions. (shiny [website](http://shiny.rstudio.com/))
+
+**How to install it**
+
+0.  Make sure you have `shiny` and `rmarkdown` available system-wide, from R:
+    
+    ```r
+    > install.packages(c("shiny", "rmarkdown"))
+    ```
+
+1.  To install
+    
+    ```shell
+    $ wget https://download3.rstudio.org/centos5.9/x86_64/shiny-server-1.5.5.872-rh5-x86_64.rpm
+    $ sudo yum install --nogpgcheck shiny-server-1.5.5.872-rh5-x86_64.rpm
+    ```
+    
+2.  You need to open the default port (which can be modified `/etc/shiny-server/shiny-server.conf`) as follows:
+    ```shell
+    $ sudo firewall-cmd --zone=public --add-port=3838/tcp --permanent
+    $ sudo firewall-cmd --reload
+    ```
+
+3.  To start/stop (more details [here](http://docs.rstudio.com/shiny-server/#upstart-ubuntu-12.04-through-14.10-redhat-6))
+    ```shell
+    $ sudo /sbin/service shiny-server start1
+    ```
+
+To add apps, you need to add them to the folder `/srv/shiny-server`, and you can access them using http://bioghost.usc.edu:3838 (the default website).
+
 ### autoconf
 
 **What is it?**
