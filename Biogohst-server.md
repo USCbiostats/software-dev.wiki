@@ -494,6 +494,12 @@ addgroup [groupname]
 sudo usermod -G[groupname] -a [username]
 ```
 
+In the case of Prevmed accounts
+
+```sh
+realm permit <username@PREVMED.USC.EDU>
+```
+
 ## File management
 
 ```sh
