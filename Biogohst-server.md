@@ -454,6 +454,8 @@ To add apps, you need to add them to the folder `/srv/shiny-server`, and you can
 
 Follow the instructions here https://docs.docker.com/engine/installation/linux/docker-ce/centos/#set-up-the-repository
 
+To allow group usage, follow these instructions: https://askubuntu.com/questions/477551/how-can-i-use-docker-without-sudo
+
 ### autoconf
 
 **What is it?**
