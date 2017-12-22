@@ -445,6 +445,15 @@ The webserver should show a default website when following http://bioghost.usc.e
 
 To add apps, you need to add them to the folder `/srv/shiny-server`, and you can access them using http://bioghost.usc.edu:3838 (the default website).
 
+
+### docker
+
+**What is it?**
+
+**How to install it?**
+
+Follow the instructions here https://docs.docker.com/engine/installation/linux/docker-ce/centos/#set-up-the-repository
+
 ### autoconf
 
 **What is it?**
