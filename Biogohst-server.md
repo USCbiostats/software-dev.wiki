@@ -470,6 +470,27 @@ To allow group usage, follow these instructions: https://askubuntu.com/questions
 $ sudo yum install autoconf
 ```
 
+### Adding a CentOS server 7 to a domain
+
+1.  Run on CentOS server as root
+
+2.  `yum install realmd sssd ntpdate ntp adcli` (installs the need packages)
+
+3.  `systemctl enable ntpd.service` (enables ntp service - required to keep times synced)
+
+4.  `ntpdate prevmed.usc.edu` (or name of domain to join - syncs time to domin server)
+
+5.  `systemctl start ntpd.service` (starts the ntp service)
+
+6.  `realm join -U odin prevmed.usc.edu` (or administrator account and domain if not prevmed.usc.edu)
+    
+    (should be prompted for password for domain admin account)
+    
+    No message means it worked.
+
+Can run the follow command to verify the installation. `realm list`.
+
+
 # Commands cheat sheet
 
 ## R CMD
