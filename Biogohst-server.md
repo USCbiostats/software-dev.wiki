@@ -460,14 +460,24 @@ To allow group usage, follow these instructions: https://askubuntu.com/questions
 
 **What is it?**
 
-> Autoconf is an extensible package of M4 macros that produce shell scripts to automatically configure software source code packages. These scripts can adapt the packages to many kinds of UNIX-like systems without manual user intervention. Autoconf creates a configuration script for a package from a template file that lists the operating system features that the package can use, in the form of M4 macro calls. (autoconf [website](https://www.gnu.org/software/autoconf/autoconf.html))
+> Autoconf is an extensible package of M4 macros that produce shell scripts to automatically configure software source code packages. These scripts can adapt the packages to many kinds of UNIX-like systems without manual user intervention. Autoconf creates a configuration script for a package from a template file that lists the operating system features that the package can use, in the form of M4 macro calls. ----autoconf [website](https://www.gnu.org/software/autoconf/autoconf.html)
+
+**How to install it**
+
+```shell
+$ sudo yum install autoconf
+```
+
+### mysql-devel
+
+**What is it?**
 
 
 
 **How to install it**
 
 ```shell
-$ sudo yum install autoconf
+$ sudo yum install mysql-devel
 ```
 
 ### Adding a CentOS server 7 to a domain
