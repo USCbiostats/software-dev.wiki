@@ -538,9 +538,9 @@ sudo usermod -G[groupname] -a [username]
 
 In the case of Prevmed accounts
 
-```sh
-realm permit <username@PREVMED.USC.EDU>
-```
+1.  Add the user using `sudo realm permit <username@PREVMED.USC.EDU>`
+2.  Ask the user to login using ssh
+3.  Once that is complete, he should be able to access RStudio server.
 
 ## File management
 
