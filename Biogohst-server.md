@@ -480,6 +480,33 @@ $ sudo yum install autoconf
 $ sudo yum install mysql-devel
 ```
 
+### Stata 15.1
+
+**What is it?**
+
+
+**How to install it**
+
+We got one of the LICENSES that George Martinez has, from there:
+
+```shell
+$ sudo -s
+$ cd /tmp/
+$ mkdir statafiles
+$ cd statafiles
+$ tar -zxf /home/you/Downloads/Stata15Linux64.tar.gz
+$ cd /usr/local
+$ mkdir stata15
+$ cd stata15
+$ /tmp/statafiles/install
+```
+And follow the instructions afterwards. To make it system wide available:
+
+```shell
+$ cd ..
+$ sudo chmod -R 755 stata15
+```
+
 ### Adding a CentOS server 7 to a domain
 
 1.  Run on CentOS server as root
