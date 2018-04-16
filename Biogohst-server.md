@@ -507,6 +507,18 @@ $ cd ..
 $ sudo chmod -R 755 stata15
 ```
 
+### bash completion
+
+**What is it**
+
+**How to install it**
+
+Following [these](https://www.cyberciti.biz/faq/fedora-redhat-scientific-linuxenable-bash-completion/) instructions:
+
+```shell
+$ sudo yum install bash-completion
+```
+
 ### Adding a CentOS server 7 to a domain
 
 1.  Run on CentOS server as root
