@@ -31,44 +31,6 @@ has been registered to have an static IP/www address (see [here](https://itservi
     You will be kicked out of the server (since originally you connected to it)
     using the port 22. Now connect again using port 2436 instead.
 
-### Firewall UFW
-
-`ufw` (Uncomplicated firewall) should be part of ubuntu. If not, get it
-via `apt-get`. The server is restrictited to be used within the USC+ISI
-network which uses 68.181.0.0/16, 128.125.0.0/16, and 128.9.0.0/16 (ISI).
-    
-The following commands will write the required rules to restrict the access
-only via ports 2436 (ssh), 3624 (RStudio server)[^rstudioport], and 80 (website).
-
-[^rstudioport]: To change the Port thorugh which RStudio-server connects,
-follow the instructions in the [RStudio-server](#rstudio-server) section.
-
-1.  Adding rules
-    
-    ```shell
-    sudo ufw allow from 68.181.0.0/16 to any port 2436
-    sudo ufw allow from 128.125.0.0/16 to any port 2436
-    sudo ufw allow from 128.125.0.0/16 to any port 80
-    sudo ufw allow from 128.9.0.0/16 to any port 2436
-    sudo ufw allow from 128.9.0.0/16 to any port 2436
-    sudo ufw allow from 128.9.0.0/16 to any port 80
-    ```
-    
-2.  Once the rulse have been stablished, make sure you are connected to
-    USC+ISI network before activating the firewall, otherwise the server
-    will disconnect you. To activate the firewall, type:
-    
-    ```shell
-    sudo ufw enable
-    ```
-  
-### Antivirus: Sophos Antivirus
-
-1.  Download the 64-bit linux version from the following website https://software.usc.edu/antivirus/ (requires USC login) 
-
-2.  Either using `scp` or `sftp`, copy the downloaded file to the server
-
-3.  Follow the instructions in https://itservices.usc.edu/security/sophos/linux/
 
 -->
 
@@ -665,5 +627,5 @@ The index webpage is located as /var/www/html/index.html
 `cat /etc/centos-release` | Checkout the version of the OS |
 `sudo yum clean all` | Cleans cached repos | Neat when trying to install something fails |
 `sudo firewall-cmd --zone=public --add-port=3624/tcp --permanent` | Open port 3624 in zone "public" |
-`firewall-cmd --get-active-zones` | List active zones in the firewall
+`firewall-cmd --get-active-zones` | List active zones in the firewall (more [here](https://www.linode.com/docs/security/firewalls/introduction-to-firewalld-on-centos/))
 `sudo cat /var/log/messages` | Show system log
