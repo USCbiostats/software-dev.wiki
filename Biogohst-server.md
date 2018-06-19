@@ -641,9 +641,29 @@ The index webpage is located as /var/www/html/index.html
     SSLCertificateKeyFile | Key file path |
     SSLCertificateChainFile | Intermediate bundle path |
     
-4.  Restart the apache server by typing `sudo apachectl restart`.
+4.  Update the virtual hosts at `/etc/httpd/conf/httpd.conf` by setting:
 
-5.  Update the virtual hosts at `/etc/httpd/conf/httpd.conf`
+    ```
+    <VirtualHost *:80>
+            ServerName bioghost.usc.edu
+            # ServerAlias 
+            Redirect "/" "https://bioghost.usc.edu"
+            # DocumentRoot "/var/www/html/workshop" 
+    </VirtualHost>
+    
+    ```
+    
+    And the file `/etc/httpd/conf/ssl.conf` by setting
+    
+    ```
+    DocumentRoot "/var/www/html/workshop"
+    ServerName bioghost.usc.edu:443
+    ```
+
+5.  Add the https protocol to firewall-cmd `sudo firewall-cmd --add-service=https --permanent`
+    
+6.  Restart the apache server by typing `sudo apachectl restart`.
+
 
 More info at:
 
