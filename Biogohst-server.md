@@ -620,6 +620,28 @@ Setup
 
 The index webpage is located as /var/www/html/index.html
 
+# SSL Certificate
+
+1.  Request a certificate to itservices.usc.edu by providing them with the corresponding request
+
+2.  Once approved, download your certificate and the intermediate certificate, e.g. bioghost_usc_edu_cert.cer and `bioghost_usc_edu_iterm.cer` and, together with the key generated in step 1, copy them to the following paths:
+    
+    ```
+    cp bioghost_usc_edu_cert.cer /etc/pki/tls/certs
+    cp bioghost.key /etc/pki/tls/private
+    cp bioghost_usc_edu_interm.csr /etc/pki/tls/private
+    ```
+    
+3.  Update the apache conf file located at `/etc/httpd/conf.d/ssl.conf` with the following information:
+    
+    
+    | Directives | Path to Enter |
+    |------------|---------------|
+    SSLCertificate | File Certificate file path |
+    SSLCertificate | KeyFile Key file path |
+    SSLCertificate | ChainFile Intermediate bundle path |
+
+
 # Cheat Sheet
 
 | Example | Problem | Details |
