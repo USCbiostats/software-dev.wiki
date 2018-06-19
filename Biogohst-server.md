@@ -669,7 +669,7 @@ More info at:
 
 *  https://www.ssl2buy.com/wiki/install-ssl-certificate-on-apache-centos
 *  https://www.centos.org/docs/5/html/Deployment_Guide-en-US/s1-apache-startstop.html
-*  
+*  https://wiki.centos.org/HowTos/Https
 
 # Cheat Sheet
 
