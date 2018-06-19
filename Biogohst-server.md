@@ -637,10 +637,19 @@ The index webpage is located as /var/www/html/index.html
     
     | Directives | Path to Enter |
     |------------|---------------|
-    SSLCertificate | File Certificate file path |
-    SSLCertificate | KeyFile Key file path |
-    SSLCertificate | ChainFile Intermediate bundle path |
+    SSLCertificateFile | Certificate file path |
+    SSLCertificateKeyFile | Key file path |
+    SSLCertificateChainFile | Intermediate bundle path |
+    
+4.  Restart the apache server by typing `sudo apachectl restart`.
 
+5.  Update the virtual hosts at `/etc/httpd/conf/httpd.conf`
+
+More info at:
+
+*  https://www.ssl2buy.com/wiki/install-ssl-certificate-on-apache-centos
+*  https://www.centos.org/docs/5/html/Deployment_Guide-en-US/s1-apache-startstop.html
+*  
 
 # Cheat Sheet
 
