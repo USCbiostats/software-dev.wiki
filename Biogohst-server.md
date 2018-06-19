@@ -622,7 +622,7 @@ The index webpage is located as /var/www/html/index.html
 
 # SSL Certificate
 
-1.  Request a certificate to itservices.usc.edu by providing them with the corresponding request
+1.  Request a certificate to itservices.usc.edu by providing them with the corresponding request: `openssl req -nodes -newkey rsa:2048 -keyout bioghost.key -out bioghost.csr`
 
 2.  Once approved, download your certificate and the intermediate certificate, e.g. bioghost_usc_edu_cert.cer and `bioghost_usc_edu_iterm.cer` and, together with the key generated in step 1, copy them to the following paths:
     
