@@ -481,6 +481,20 @@ Following [these](https://www.cyberciti.biz/faq/fedora-redhat-scientific-linuxen
 $ sudo yum install bash-completion
 ```
 
+### GNU Multiple Precision Arithmetic Library (GMP)
+
+**What is it**
+
+> GNU Multiple Precision Arithmetic Library is a free library for arbitrary-precision arithmetic, operating on signed integers, rational numbers, and floating point numbers. ([wiki](https://en.wikipedia.org/wiki/GNU_Multiple_Precision_Arithmetic_Library))
+
+It is required by the R package [gmp](https://cran.r-project.org/package=gmp).
+
+**How to install it**
+
+```shell
+$ sudo yum install gmp-devel
+```
+
 ### Adding a CentOS server 7 to a domain
 
 1.  Run on CentOS server as root
