@@ -1,4 +1,4 @@
-<a name="running-rstudio-on-hpc"></a>
+## <a name="running-rstudio-on-hpc"></a>Running RStudio on the HPC
 
 1. Make sure X11 is installed on your Macbook. Download [here](https://www.xquartz.org/). 
 
