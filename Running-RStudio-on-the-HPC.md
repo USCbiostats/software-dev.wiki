@@ -70,7 +70,7 @@
 
 9. You are good to go. Enjoy! 
 
-   <img src="http://drive.google.com/uc?export=view&id=1d1SA_bbpsRL_R0ZiApznhPpI6dh1aWL-" alt="RStudio2" width=500>
+   <img src="http://drive.google.com/uc?export=view&id=1d1SA_bbpsRL_R0ZiApznhPpI6dh1aWL-" alt="RStudio2" width=300>
 
 
 
