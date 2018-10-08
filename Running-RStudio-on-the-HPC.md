@@ -1,3 +1,7 @@
+Since RStudio.com has precompiled versions of RStudio, we can actually take advantage of it. The only thing you need to have is a copy of RStudio for CentOS/RHL 7+ and, if using PC or Mac, Xming/X11 to run it.
+
+**Running RStudio on HPC is not recommended for running big/large jobs**, but for running R interactively and do code editing.
+
 # Mac Version
 1. Make sure X11 is installed on your Macbook. Download [here](https://www.xquartz.org/). 
 
@@ -5,7 +9,7 @@
 
    <img src="http://drive.google.com/uc?export=view&id=1cy22jAY5DOIgC_7Twu0OYnflJj8QTfaY" alt="RStudio">
 
-3. Login your HPC account with X11 enabled via the terminal. 
+3. Login your HPC account with X11 enabled via the terminal (the `-X` flag). 
 
    `$ ssh -X yourname@hpc-login3.usc.edu`
 
