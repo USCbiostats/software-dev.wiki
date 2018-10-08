@@ -18,4 +18,4 @@
 *   [iterators+foreach](HPC-in-R#foreach)
 *   [RcppArmadillo + OpenMP](HPC-in-R#rcpparmadillo-and-openmp)
 *   [Setting up optional OpenMP support in R packages](Setting-up-optional-OpenMP-support)
-*   [Running RStudio on the HPC (Mac version)] 
+*   [Running RStudio on the HPC (Mac version)](running-rstudio-on-hpc)
