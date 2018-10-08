@@ -2,7 +2,7 @@
 
 2. Download RStudio zipped file on your HPC. Download [here](https://www.rstudio.com/products/rstudio/download/). 
 
-<img src="http://drive.google.com/uc?export=view&id=1cy22jAY5DOIgC_7Twu0OYnflJj8QTfaY" alt="RStudio">
+   <img src="http://drive.google.com/uc?export=view&id=1cy22jAY5DOIgC_7Twu0OYnflJj8QTfaY" alt="RStudio">
 
 3. Login your HPC account with X11 enabled. 
 
@@ -12,7 +12,7 @@
 
    `$ tar xvf rstudio-1.1.456-x86_64-fedora.tar.gz`
 
-4. Request a single node to start your work. This example code only applies if you are under conti partition. 
+4. Request a single node to start your work. This example code only applies if you are under the conti partition. 
 
    `$ salloc --partition=conti --account=lc_dvc --time=01:00:00` 
 
@@ -29,5 +29,7 @@
    `$ /home/pmd-01/yourname/rstudio_folder/bin/./rstudio >/dev/null 2>&1`
 
 7. You are good to go. Enjoy! 
+
+
 
 
