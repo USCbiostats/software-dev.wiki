@@ -40,11 +40,11 @@
 
    <img src="http://drive.google.com/uc?export=view&id=1cy22jAY5DOIgC_7Twu0OYnflJj8QTfaY" alt="RStudio">
 
-3. Update the settings in PuTTY as shown in the image below.
+3. Update the settings in PuTTY as shown in the image below and enable X11.
 
    <img src="https://wikis.nyu.edu/download/attachments/84611827/image2017-2-17%2015%3A34%3A2.png?version=1&modificationDate=1487363642091&api=v2Y" alt="PuTTY" width=500>
 
-4. Login your HPC account with X11 enabled via PuTTY.
+4. Login your HPC account via PuTTY and keep Xming open. 
 
    `$ ssh yourname@hpc-login3.usc.edu`
 
