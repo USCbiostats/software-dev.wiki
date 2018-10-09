@@ -31,7 +31,7 @@ Since RStudio.com has precompiled versions of RStudio, we can actually take adva
 
 7. The last step is to open RStudio 
 
-   `$ /home/pmd-01/yourname/rstudio_folder/bin/./rstudio >/dev/null 2>&1`
+   `$ /home/pmd-01/yourname/rstudio-1.1.456/bin/./rstudio >/dev/null 2>&1`
 
 8. You are good to go. Enjoy! 
 
@@ -70,7 +70,7 @@ Since RStudio.com has precompiled versions of RStudio, we can actually take adva
 
 8. The last step is to open RStudio 
 
-   `$ /home/pmd-01/yourname/rstudio_folder/bin/./rstudio >/dev/null 2>&1`
+   `$ /home/pmd-01/yourname/rstudio-1.1.456/bin/./rstudio >/dev/null 2>&1`
 
 9. You are good to go. Enjoy! 
 
