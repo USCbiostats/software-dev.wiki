@@ -37,7 +37,7 @@ Since RStudio.com has precompiled versions of RStudio, we can actually take adva
 
 
 
-# PC Version
+# Windows Version
 1. Make sure Xming is installed on your local computer. Download [here](https://sourceforge.net/projects/xming/). 
 
 2. Download RStudio zipped file on your HPC. Download [here](https://www.rstudio.com/products/rstudio/download/). 
