@@ -29,7 +29,7 @@ Since RStudio.com has precompiled versions of RStudio, we can actually take adva
 
    `$ source /usr/usc/R/default/setup.sh`
 
-7. The last step is to open RStudio and change `yourname` to your name. 
+7. The last step is to open RStudio (remember to change `yourname` to your name). 
 
    `$ /home/pmd-01/yourname/rstudio-1.1.456/bin/./rstudio >/dev/null 2>&1 &`
 
@@ -68,14 +68,13 @@ Since RStudio.com has precompiled versions of RStudio, we can actually take adva
 
    `$ source /usr/usc/R/default/setup.sh`
 
-8. The last step is to open RStudio and change `yourname` to your name. 
+8. The last step is to open RStudio (remember to change `yourname` to your name). 
 
    `$ /home/pmd-01/yourname/rstudio-1.1.456/bin/./rstudio >/dev/null 2>&1 &`
 
 9. You are good to go. Enjoy! 
 
    <img src="http://drive.google.com/uc?export=view&id=1d1SA_bbpsRL_R0ZiApznhPpI6dh1aWL-" alt="RStudio2" width=300>
-
 
 
 
