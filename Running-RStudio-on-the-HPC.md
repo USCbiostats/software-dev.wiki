@@ -33,7 +33,7 @@ Since RStudio.com has precompiled versions of RStudio, we can actually take adva
 
    `$ /home/pmd-01/yourname/rstudio-1.1.456/bin/./rstudio >/dev/null 2>&1 &`
 
-8. You are good to go. Enjoy! 
+8. You are good to go. Enjoy! Use `exit` at the terminal to exit the node that you requested earlier. 
 
 
 
@@ -72,9 +72,8 @@ Since RStudio.com has precompiled versions of RStudio, we can actually take adva
 
    `$ /home/pmd-01/yourname/rstudio-1.1.456/bin/./rstudio >/dev/null 2>&1 &`
 
-9. You are good to go. Enjoy! 
+9. You are good to go. Enjoy! Use `exit` at the terminal to exit the node that you requested earlier.  
 
    <img src="http://drive.google.com/uc?export=view&id=1d1SA_bbpsRL_R0ZiApznhPpI6dh1aWL-" alt="RStudio2" width=300>
-
 
 
