@@ -1,6 +1,6 @@
 Since RStudio.com has precompiled versions of RStudio, we can actually take advantage of it. The only thing you need to have is a copy of RStudio for CentOS/RHL 7+ and, if using PC or Mac, Xming/X11 to run it.
 
-**Running RStudio on HPC is not recommended for running big/large jobs**, but for running R interactively and do code editing.
+## **Running RStudio on HPC is not recommended for running big/large jobs**, but for running R interactively and do code editing. 
 
 # Mac Version
 1. Make sure X11 is installed on your Macbook. Download [here](https://www.xquartz.org/). 
