@@ -18,4 +18,8 @@
 *   [iterators+foreach](HPC-in-R#foreach)
 *   [RcppArmadillo + OpenMP](HPC-in-R#rcpparmadillo-and-openmp)
 *   [Setting up optional OpenMP support in R packages](Setting-up-optional-OpenMP-support)
+
+# USC's HPCC
+
+*   [Running R on the HPC](Running-R-on-HPC)
 *   [Running RStudio on the HPC](Running-RStudio-on-the-HPC)
