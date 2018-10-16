@@ -3,6 +3,8 @@
 A couple of things you need to know before you start working with HPC:
 
 1.  While we have a huge storage space, your home directory (`~`) most certainly has 1GB of space, which makes it a bad idea to try to install R packages and store big files there. For that use your project folder.
+    
+    If you want to store big temporary files, you can always use `/staging/` (see [here](https://hpcc.usc.edu/support/infrastructure/temporary-disk-space/))
 
 2.  Login is done via *head nodes*, which are **NOT FOR COMPUTING**, which means that whenever you want to start doing computation, you need to request nodes via Slurm.
 
@@ -16,7 +18,7 @@ A couple of things you need to know before you start working with HPC:
 
 If you are using windows, you need to get the [Putty](https://www.putty.org) client.
 
-## Mac OS/
+## Mac OS/Linux/Unix
 
 On the terminal, just type
 
@@ -24,7 +26,7 @@ On the terminal, just type
 $ ssh your-user-name@hpc-login2.usc.edu
 ```
 
-And follow the instructions. Of course you'll need to replace `[your-user-name]` with your corresponding user name. The following will happen:
+And follow the instructions. Of course, you'll need to replace `[your-user-name]` with your corresponding user name. The following will happen:
 
 1.  You'll be asked to type in your password.
 2.  If correctly typed, it will ask you to select one of the options to [login using duo](https://itservices.usc.edu/duo/).
@@ -99,9 +101,9 @@ $ sbatch my-simulations.sh
 
 You can checkout any messages from R in the log file 
 
-**:information_source: Protip: Try to name your R script, your R file and your log file the same except for the extension of the file. This will make easier keeping track of things in your filesystem :information_source:**
+**:information_source: Protip: Try to name your R script, your R file and your log file the same except for the extension of the file. This will make easier keeping track of things in your filesystem**
 
-**:information_source: Protip: In your R script `my-simulations.R` add calls to `message()` to tell yourself about the progress of your script :information_source:**
+**:information_source: Protip: In your R script `my-simulations.R` add calls to `message()` to tell yourself about the progress of your script**
 
 ## Mixed
 
