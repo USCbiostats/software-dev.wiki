@@ -694,3 +694,24 @@ More info at:
 `sudo firewall-cmd --zone=public --add-port=3624/tcp --permanent` | Open port 3624 in zone "public" |
 `firewall-cmd --get-active-zones` | List active zones in the firewall (more [here](https://www.linode.com/docs/security/firewalls/introduction-to-firewalld-on-centos/))
 `sudo cat /var/log/messages` | Show system log
+
+# Transferring Files between Users on Bioghost
+
+A shared folder is created to allow users to transfer files on the bioghost, i.e., without downloading these files to one's local computer and uploading later. The folder is only for transferring purpose so please do not leave any files unattended or use the `/home/shared` folder as storage. 
+
+1. Go to the Terminal under your account on the bioghost (next to the Console in Rstudio). 
+
+2. Copy the file to the shared folder. 
+
+    ```sh
+    $ cp /your_folder_name/filename.R /home/shared
+    ```
+
+3. Ask the other user to move that file to his/her own directory. 
+
+    ```sh
+    $ mv /home/shared/filename.R /destination_folder/
+    ```
+
+ 
+
