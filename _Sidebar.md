@@ -10,7 +10,7 @@
 1.  [Introduction](Biogohst-server#introduction)
 2.  [Setup](Biogohst-server#setup)
 3.  [Cheat Sheet](Biogohst-server#cheat-sheet)
-4.  [Transferring Files](Biogohst-server#Transferring-Files-between-Users)
+4.  [Transferring Files](Biogohst-server#Transferring-Files-among-Users)
 
 
 # HPC in R
