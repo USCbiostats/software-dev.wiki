@@ -695,7 +695,7 @@ More info at:
 `firewall-cmd --get-active-zones` | List active zones in the firewall (more [here](https://www.linode.com/docs/security/firewalls/introduction-to-firewalld-on-centos/))
 `sudo cat /var/log/messages` | Show system log
 
-# Transferring Files between Users on Bioghost
+# Transferring Files between Users
 
 A shared folder is created to allow users to transfer files on the bioghost, i.e., without downloading these files to one's local computer and uploading later. The folder is only for transferring purpose so please do not leave any files unattended or use the `/home/shared` folder as storage. 
 
