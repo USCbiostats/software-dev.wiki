@@ -372,7 +372,81 @@ $ sudo yum install net-tools
 
 The webserver should show a default website when following http://bioghost.usc.edu. The default can be modified in `/var/www/html/`
 
+### RStudio connect
 
+**What is it?**
+
+> RStudio Connect is a new publishing platform for the work your teams create in R. Share Shiny applications, R Markdown reports, Plumber APIs, dashboards, plots, and more in one convenient place. Use push-button publishing from the RStudio IDE, scheduled execution of reports, and flexible security policies to bring the power of data science to your entire enterprise. (RStudio connect [website](https://www.rstudio.com/products/connect/))
+
+** How to install it 
+
+RStudio grants full licenses for educational purposes. In our case, Prof. Marjoram got us a 1 year license to try it out (usually is for 45 days-only). To install and active RStudio connect you need to contact RStudio directly. Once it has been set up, one important bit is to configure the login capabilities:
+
+1. Change the file `/etc/rstudio-connect/rstudio-connect.gcfg` and set the following option: `Password = pam`
+   
+   ```
+   [Authentication]
+   Provider = pam             
+   ```
+   
+   This will cause RStudio connect to use the same login system that we use in Bioghost.
+
+2. Edit the file `/etc/pam.d/rstudio-connect` to be as the following:
+   
+   ```
+   #%PAM-1.0
+   auth [user_unknown=ignore success=ok ignore=ignore default=bad] pam_securetty.so
+   auth       substack     system-auth
+   auth       include      postlogin
+   account    required     pam_nologin.so
+   account    include      system-auth
+   password   include      system-auth
+   # pam_selinux.so close should be the first session rule
+   session    required     pam_selinux.so close
+   session    required     pam_loginuid.so
+   session    optional     pam_console.so
+   # pam_selinux.so open should only be followed by sessions to be executed in the user context
+   session    required     pam_selinux.so open
+   session    required     pam_namespace.so
+   session    optional     pam_keyinit.so force revoke
+   session    include      system-auth
+   session    include      postlogin
+   -session   optional     pam_ck_connector.so
+   ```
+   
+   These very same rules are the ones we use for RStudio Server.
+
+3. Stop and start the service as follows:
+   
+   ```
+   sudo service rstudio-connect stop
+   sudo service rstudio-connect start
+   ```
+   
+   And you should be good to go.
+
+Currently RStudio connect is set with the default configuration for http access. So to access the dashboard you need to go to http://bioghost.usc.edu:3939. This address is also the one you need to use in order to setup RStudio connect in your RStudio server machine.
+
+**Adding RStudio connect to RStudio**
+
+You can use this directly with RStudio. The only requirement is to have a prevmed account (which all of you have), and be under the USC network (VPN if you are outside USC). To publish either a shiny app or any other markdown document (html output of course), you need to do the following:
+
+To add the new publishing tool:
+
+1. Go to Tools > Global Options
+2. Go to "Publish"
+3. Click on "Connect", and select "RStudio Connect"
+4. The public URL is http://bioghost.usc.edu:3939 If everything works fine, you should be asked to login to RStudio connect in bioghost (I did had a problem relating to an old version of RCurl, which is needed for this!). Enter your prevmed account credentials.
+5. Click on "Connect" and you are good to go!
+
+To publish new content, open any Rmarkdown/Shiny app and:
+
+1. Go to File > Publish
+2. Follow the instructions
+
+Here you can find an example app that I just published: http://bioghost.usc.edu:3939/rstudio-connect-example/ You need to login to be able to look at it!
+
+ 
 ### shiny-server
 
 **What is it?**
