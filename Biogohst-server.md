@@ -378,7 +378,7 @@ The webserver should show a default website when following http://bioghost.usc.e
 
 > RStudio Connect is a new publishing platform for the work your teams create in R. Share Shiny applications, R Markdown reports, Plumber APIs, dashboards, plots, and more in one convenient place. Use push-button publishing from the RStudio IDE, scheduled execution of reports, and flexible security policies to bring the power of data science to your entire enterprise. (RStudio connect [website](https://www.rstudio.com/products/connect/))
 
-** How to install it 
+**How to install it**
 
 RStudio grants full licenses for educational purposes. In our case, Prof. Marjoram got us a 1 year license to try it out (usually is for 45 days-only). To install and active RStudio connect you need to contact RStudio directly. Once it has been set up, one important bit is to configure the login capabilities:
 
@@ -589,6 +589,26 @@ $ sudo yum install gmp-devel
 
 Can run the follow command to verify the installation. `realm list`.
 
+### SYRUPY (SYstem Resource Usage Profile ...um, Yeah)
+
+**What is it**
+
+> Syrupy is a Python script that regularly takes snapshots of the memory and CPU load of one or more running processes, so as to dynamically build up a profile of their usage of system resources. ([repo](https://github.com/jeetsukumaran/Syrupy))
+
+**How to install it**
+
+1.  Download the repository using git: `git clone https://github.com/jeetsukumaran/Syrupy`
+
+2.  Run the installation file `sudo python setup.py install`
+
+To execute it you just need to type, for example,
+
+```shell
+$ syrupy.py Rscript -e "matrix(NA, 1000, 1000)"
+```
+
+And it will get the memory snapshots of the command out to a log file that you can later analyze.
+
 
 # Commands cheat sheet
 
@@ -612,7 +632,7 @@ You can send batch jobs to R via command line in two ways:
 
     Follows the same logic as the previous method, with the difference that not everything is printed
     
-## Users management
+## User management
 
 ```sh
 # Add user
@@ -630,6 +650,7 @@ In the case of Prevmed accounts
 1.  Add the user using `sudo realm permit <username@PREVMED.USC.EDU>`
 2.  Ask the user to login using ssh
 3.  Once that is complete, he should be able to access RStudio server.
+
 
 ## File management
 
@@ -759,16 +780,6 @@ More info at:
 *  https://www.centos.org/docs/5/html/Deployment_Guide-en-US/s1-apache-startstop.html
 *  https://wiki.centos.org/HowTos/Https
 
-# Cheat Sheet
-
-| Example | Problem | Details |
-|---------|-------------|------|
-`cat /etc/centos-release` | Checkout the version of the OS |
-`sudo yum clean all` | Cleans cached repos | Neat when trying to install something fails |
-`sudo firewall-cmd --zone=public --add-port=3624/tcp --permanent` | Open port 3624 in zone "public" |
-`firewall-cmd --get-active-zones` | List active zones in the firewall (more [here](https://www.linode.com/docs/security/firewalls/introduction-to-firewalld-on-centos/))
-`sudo cat /var/log/messages` | Show system log
-
 # Transferring Files among Users
 
 A shared folder is created to allow users to transfer files on the bioghost, i.e., without downloading these files to one's local computer and uploading later. The folder is only for transferring purpose so please do not leave any files unattended or use the `/home/shared` folder as storage. 
@@ -788,4 +799,14 @@ A shared folder is created to allow users to transfer files on the bioghost, i.e
     ```
 
  
+# Cheat Sheet
+
+| Example | Problem | Details |
+|---------|-------------|------|
+`cat /etc/centos-release` | Checkout the version of the OS |
+`sudo yum clean all` | Cleans cached repos | Neat when trying to install something fails |
+`sudo firewall-cmd --zone=public --add-port=3624/tcp --permanent` | Open port 3624 in zone "public" |
+`firewall-cmd --get-active-zones` | List active zones in the firewall (more [here](https://www.linode.com/docs/security/firewalls/introduction-to-firewalld-on-centos/))
+`sudo cat /var/log/messages` | Show system log
+
 

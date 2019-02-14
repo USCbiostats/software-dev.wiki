@@ -7,10 +7,11 @@
 
 # Bioghost Server
 
-1.  [Introduction](Biogohst-server#introduction)
-2.  [Setup](Biogohst-server#setup)
-3.  [Cheat Sheet](Biogohst-server#cheat-sheet)
-4.  [Transferring Files](Biogohst-server#Transferring-Files-among-Users)
+*   [Introduction](Biogohst-server#introduction)
+*   [Setup](Biogohst-server#setup)
+*   [User management](Bioghost-server#Users-management)
+*   [Cheat Sheet](Biogohst-server#cheat-sheet)
+*   [Transferring Files](Biogohst-server#Transferring-Files-among-Users)
 
 
 # HPC in R
