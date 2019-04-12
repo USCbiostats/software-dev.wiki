@@ -571,6 +571,15 @@ $ sudo yum install gmp-devel
 
 ### Adding a CentOS server 7 to a domain
 
+Before this configuration works, we need to have the DNS config file pointing to our USC's prevmed machine (a windows machine). To do so we have to have the folling settings in the `/etc/resolv.conf` file:
+
+```
+search usc.edu
+nameserver 10.148.80.211
+```
+
+Changing this does not need a restart or anything (see [here](https://www.dnsknowledge.com/q-a/howto-edit-etcresolv-conf-file-in-centos/)).
+
 1.  Run on CentOS server as root
 
 2.  `yum install realmd sssd ntpdate ntp adcli` (installs the need packages)
