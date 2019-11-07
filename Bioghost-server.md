@@ -543,6 +543,25 @@ $ cd ..
 $ sudo chmod -R 755 stata15
 ```
 
+### Windows shared folder
+
+**What is it?**
+
+Install `mount.cifs`
+
+```
+$ sudo yum install -y cifs-utils
+```
+
+To mount a drive
+
+```
+$ sudo mount.cifs //pmfs1.usc.edu/projects_eh projects_eh -o username=[USERNAME] uid=[GET IT WITH id] dir_mode=0770 file_mode=0770
+```
+
+In the case of `username`, our experience tells us that we don't need to use the subdomain.
+
+
 ### bash completion
 
 **What is it**
