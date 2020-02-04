@@ -679,6 +679,32 @@ In the case of Prevmed accounts
 2.  Ask the user to login using ssh
 3.  Once that is complete, he should be able to access RStudio server.
 
+If the process does not work, it is usually due to a change in the DNS
+server address. To solve this, follow these instructions (directly extracted
+from [this website](https://www.thegeekdiary.com/centos-rhel-dns-servers-in-etcresolv-conf-change-after-a-rebootnetwork-service-restart-how-to-make-them-permanent/)):
+
+You would face this issue after a reboot or a network service restart. This usually happens as the scripts /etc/sysconfig/network-scripts/ifup-post and /etc/sysconfig/network-scripts/ifdown-post checks for the parameters “RESOLV_MODS=no” or “PEERDNS=no” in the network interface configuration file such as /etc/sysconfig/network-scripts/ifcfg-*. If these either of these parameters are not present, it will replace the contents of /etc/resolv.conf with /etc/resolv.conf.save. By default, PEERDNS and RESOLV_MODS are null.
+
+1. The /etc/resolv.conf file will be overwritten if any network
+   interfaces use DHCP for activation. To prevent this, ensure such
+   interfaces have PEERDNS=no set in their ifcfg file, for example
+
+   ```
+   # cat /etc/sysconfig/network-scripts/ifcfg-eth0
+   TYPE=Ethernet
+   DEVICE=eth0
+   BOOTPROTO=dhcp
+   PEERDNS=no
+   ```
+
+2. The ifcfg-file directives DNS1 and DNS2 can also lead to modification
+   of resolv.conf. To prevent this, either remove said directives or use
+   chattr(1) to make resolv.conf immutable to changes, i.e.:
+   
+   ```
+   # chattr +i /etc/resolv.conf
+   ```
+
 
 ## File management
 
