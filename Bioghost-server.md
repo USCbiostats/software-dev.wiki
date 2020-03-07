@@ -330,7 +330,7 @@ $ sudo yum install net-tools
 
 > Interface to the JAGS MCMC library. (rjags at [CRAN](https://CRAN.R-project.org/package=rjags))
 
-**How to install it**
+**How to install it (if you have sudo)**
 
 1.  Install the jags and jags-dev packages in the OS:
     
@@ -342,6 +342,13 @@ $ sudo yum install net-tools
 
 2.  Then, install the R package using `install.packages("rjags")`.
 
+**How to install it (if you don't have sudo)**
+
+1. Get JAGS http://mcmc-jags.sourceforge.net/, in particular from https://sourceforge.net/projects/mcmc-jags/files/JAGS/4.x/Source/
+
+2. tar xf JAGS*.tar.gz
+
+3. Need to get LAPACK https://github.com/Reference-LAPACK/lapack/archive/v3.9.0.tar.gz
 
 ### Apache HTTP Server
 
