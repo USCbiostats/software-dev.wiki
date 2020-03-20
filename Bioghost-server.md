@@ -324,6 +324,10 @@ I use it to check the ports usage: `netstat -anp | grep 3624` will list the conn
 $ sudo yum install net-tools
 ```
 
+### The DMRcate R package (Bioconductor)
+
+This needs BiocManager (which can be install via install.packages) and, for some indirect dependency, the libjpeg library, which was installed using `sudo yum install libjpeg-*`. Once the dependencies are done (there could be a few more), you can install the package using `BiocManager::install("DMRcate")`.
+
 ### The `rjags` R package
 
 **What is it?**
