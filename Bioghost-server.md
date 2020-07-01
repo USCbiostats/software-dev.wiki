@@ -863,7 +863,22 @@ A shared folder is created to allow users to transfer files on the bioghost, i.e
     $ mv /home/shared/filename.R /destination_folder/
     ```
 
- 
+# System-wide configuration
+
+In order to be able to automatically link to some installed libraries, we have added
+the following file to the list of `LD_LIBRARY_PATH`
+
+```
+$ cat /etc/ld.so.conf.d/user.local.lib.conf
+/usr/local/lib/
+```
+
+Right now there are a couple of libraries that can be linked, in particular,
+`libhts` and singularity. To update the path, we just need to run `ldconfig`
+as sudo.
+
+Source: [StackOverflow](https://stackoverflow.com/a/13428971/2097171)
+
 # Cheat Sheet
 
 | Example | Problem | Details |
