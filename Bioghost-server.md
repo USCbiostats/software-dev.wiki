@@ -527,6 +527,23 @@ $ sudo yum install autoconf
 $ sudo yum install mysql-devel
 ```
 
+### MySQL server
+
+**What is it?**
+
+**How to install it**
+
+We followed the instructions in this website: https://www.tecmint.com/install-latest-mysql-on-rhel-centos-and-fedora/.
+This is a needed dependency for some research projects. In particular, this was installed
+to be used with [SIFTER in the aphylo](https://github.com/USCbiostats/sifter-aphylo) module.
+
+```shell
+sudo yum localinstall mysql80-community-release-el7-1.noarch.rpm
+sudo yum repolist enabled | grep "mysql.*-community.*"
+sudo yum install mysql-community-server
+sudo service mysqld start
+```
+
 ### Stata 15.1
 
 **What is it?**
