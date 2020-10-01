@@ -515,18 +515,6 @@ To allow group usage, follow these instructions: https://askubuntu.com/questions
 $ sudo yum install autoconf
 ```
 
-### mysql-devel
-
-**What is it?**
-
-
-
-**How to install it**
-
-```shell
-$ sudo yum install mysql-devel
-```
-
 ### MySQL server
 
 **What is it?**
@@ -543,6 +531,62 @@ sudo yum repolist enabled | grep "mysql.*-community.*"
 sudo yum install mysql-community-server
 sudo service mysqld start
 ```
+
+After that step, we need to beef up the security, so we use `grep 'temporary password' /var/log/mysqld.log`
+to find out what is the temporary password generated. Once we get it, you can then use command
+`mysql_secure_installation` and follow the steps.
+
+To change the default location for storage, we had to follow a mix of steps from
+[this tutorial](https://www.digitalocean.com/community/tutorials/how-to-change-a-mysql-data-directory-to-a-new-location-on-centos-7),
+to set up the config of the MySQL service, and
+[this other tutorial](https://blogs.oracle.com/jsmyth/selinux-and-mysql) to deal with
+SELinux which will probably cause I/O errors. In sum, the steps were:
+
+1. Stop the mysqld service,
+2. Edit the `/etc/my.cnf` file, by replacing the lines
+
+```
+datadir=/var/lib/mysql
+socket=/var/lib/mysql/mysql.sock
+```
+
+with
+
+```
+datadir=/home/mysql
+socket=/home/mysql/mysql.sock
+```
+
+And add the lines at the end
+
+```
+[client]
+port=3306
+socket=/home/mysql/mysql.sock
+```
+
+3. Once that's done, we can move the `datafile` to its new home with rsync, and backup
+the data:
+
+```
+sudo rsync -av /var/lib/mysql /home/
+sudo mv /var/lib/mysql /var/lib/mysql.bak
+```
+
+4. Once that's done, we need to make sure SELinux will allow the `mysql` user to do I/O:
+
+```
+sudo semanage fcontext -a -t mysqld_db_t "/home/mysql(/.*)?"
+sudo restorecon -Rv /home/mysql
+```
+
+5. Finally, if you followed all the steps correctly, you can start the mysqld service
+
+```
+sudo systemclt start mysqld.service
+```
+
+Credits go to Dustin Ebert!
 
 ### Stata 15.1
 
