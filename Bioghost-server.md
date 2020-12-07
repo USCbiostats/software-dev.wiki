@@ -709,6 +709,26 @@ $ syrupy.py Rscript -e "matrix(NA, 1000, 1000)"
 
 And it will get the memory snapshots of the command out to a log file that you can later analyze.
 
+### Developer Toolset 7
+
+**What it is**
+
+> Developer Toolset is designed for developers working on CentOS or Red Hat Enterprise Linux platform. It provides current versions of the GNU Compiler Collection, GNU Debugger, and other development, debugging, and performance monitoring tools. -- [Website description](https://www.softwarecollections.org/en/scls/rhscl/devtoolset-7/)
+
+We installed this principally so people can have access to a newer version of
+the gcc compiler without having to install the new version system-wide.
+
+**How to install it**
+
+```bash
+sudo yum install centos-release-scl
+sudo yum install devtoolset-7-gcc*
+scl enable devtoolset-7 bash
+which gcc
+gcc --version
+```
+
+For more on this see the original post in stackoverflow [here](https://stackoverflow.com/questions/36327805/how-to-install-gcc-5-3-with-yum-on-centos-7-2)
 
 # Commands cheat sheet
 
