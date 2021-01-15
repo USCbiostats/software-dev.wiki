@@ -17,7 +17,7 @@ And that's it! Currently, the wiki is divided in the following sections:
 4.  _[Misc](#misc)_ 
 
 We also have a section about our Bioghost server, which keeps a lot of information regarding
-how to install and setup Unix software _[here](#bioghost-server)_.
+how to install and setup Unix software _[here](Bioghost-server)_.
 
 # <a name="coding-standards"></a>Coding Standards
 
