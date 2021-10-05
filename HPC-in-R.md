@@ -1,4 +1,4 @@
-Original version From: **The "Happy Scientist" Semminar Series #5 A brief introduction to using R for high-performance computing** (George Vega Yon and Garrett Weaver)
+Based on **The "Happy Scientist" Semminar Series: "A brief introduction to using R for high-performance computing"** (George Vega Yon and Garrett Weaver). Found [here](https://github.com/USCbiostats/software-dev/tree/master/happy_scientist/seminars/2017-05_high-performance)
 
 
 
