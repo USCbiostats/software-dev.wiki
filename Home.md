@@ -1,29 +1,29 @@
 # Welcome to the Software Development Wiki!
 
-The idea of this wiki is to document whatever Software Development practices should we consider as standards. To contribute, please attain to the follow guidelines:
+The idea of this wiki is to document the Software Development practices that we consider as standards. To contribute, please respect the following guidelines:
 
-1.  **Keep it simple**: The home page (this page) is for general guidelines. More elaborated recommendations or examples should be provided in each topic's specific page.
+1.  **Keep it simple**: The home page (this page) is for general guidelines. More elaborate recommendations or examples should be provided in the specific page for each topic.
 
 2.  Unless previously agreed, **don't overwrite content**.
 
-And that's it! Currently, the wiki is divided in the following sections:
+And that's it! Currently, the wiki is divided into the following sections:
 
-1.  _[Coding Standards](#coding-standards)_: Anything that has to do with coding itself so that it's more readable, this includes naming variables, functions, and classes, code indenting, etc.
+1.  _[Coding Standards](#coding-standards)_: Anything that has to do with coding itself, aimed at making it more readable. This includes naming variables, functions, and classes, code indenting, etc.
 
-2.  _[Software Thinking](#software-thinking)_: Before starting to write a piece of software...
+2.  _[Software Thinking](#software-thinking)_: Things to consider before starting to write a piece of software...
 
-3.  _[Development Workflow](#development-workflow)_: For now, mostly focused on R, general guide lines for developing Statistical Software.
+3.  _[Development Workflow](#development-workflow)_: For now, mostly focused on R, general guidelines for developing Statistical Software.
 
 4.  _[Misc](#misc)_ 
 
-We also have a section about our Bioghost server, which keeps a lot of information regarding
+We also have a section about our Bioghost server, which hosts information regarding
 how to install and setup Unix software _[here](Bioghost-server)_.
 
 # <a name="coding-standards"></a>Coding Standards
 
 ## General Overview
 
-1. The 80 characters rule.
+1. The [80 characters rule](https://www.emacswiki.org/emacs/EightyColumnRule#:~:text=WhitespaceMode-,About%20the%20Eighty%20Column%20Rule,including%20the%20Linux%20kernel%20standard.).
 2. When possible, structure your code as sections/files, with files holding similar functions
    and sections to give internal structure to your file.
 3. Use white space for indenting, 4 characters.
