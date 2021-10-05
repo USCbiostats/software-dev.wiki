@@ -1,11 +1,11 @@
 # Introduction
 
-This document describes the current configuration of the bioghost.usc.edu server. Be advised that this document is permanently work-in-progress.
+This document describes the current configuration of the bioghost.usc.edu server. Be advised that this document is permanently 'work-in-progress'.
 
 # Setup
 
 The following instructions have been written for a server running [**CentOS Linux release 7.3.1611 (Core)**](https://wiki.centos.org/Manuals/ReleaseNotes/CentOS7) that
-has been registered to have an static IP/www address (see [here](https://itservices.usc.edu/registration/)).
+has been registered to have a static IP/www address (see [here](https://itservices.usc.edu/registration/)).
 
 ## Security
 
@@ -22,7 +22,7 @@ has been registered to have an static IP/www address (see [here](https://itservi
     PermitRootLogin no
     ```
 
-2.  Once you have change that, restart the ssh service as follows
+2.  Once you have changed that, restart the ssh service as follows
     
     ```shell
     sudo service ssh restart
@@ -204,8 +204,8 @@ for R, a programming language for statistical computing and graphics.
     www-port=3624
     ```
     
-    This will make RStudio server to accept connections only from port 3624.
-    This way, to login to RStudio server, you must type the following address
+    This will allow RStudio server to accept connections only from port 3624.
+    Therefore, to login to RStudio server, you must type the following address
     in your web-browser URL bar http://bioghost.usc.edu:3624, but first, we
     need to open port 3624
 
