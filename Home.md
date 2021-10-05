@@ -90,6 +90,7 @@ For reproducible research
 
 ## More references
 
-* _The Art of R programming_
-* _R packages_
-* _Advanced R_
+* [R packages](https://r-pkgs.org/)
+* [Advanced R](https://adv-r.hadley.nz/)
+* [R Graphics Cookbook](https://r-graphics.org/)
+* [The Art of R Programming](https://www.amazon.com/Art-Programming-Statistical-Software-Design/dp/1593273843)
