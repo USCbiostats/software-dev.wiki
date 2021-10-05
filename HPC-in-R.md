@@ -58,7 +58,7 @@ Loosely, from R's perspective, we can think of HPC in terms of two, maybe three 
 **Why are we still using CPUs instead of GPUs?**
 
 > GPUs have far more processor cores than CPUs, but because each GPU core runs
-  significantly slower than a CPU core and do not have the features needed for
+  significantly slower than a CPU core and does not have the features needed for
   modern operating systems, they are not appropriate for performing most of the
   processing in everyday computing. They are most suited to compute-intensive
   operations such as video processing and physics simulations.
@@ -102,8 +102,8 @@ we'll focus on the following R-packages/tools for explicit parallelism:
         architectures and operating systems, including Solaris, AIX, HP-UX,
         Linux, macOS, and Windows.' ([Wiki](https://en.wikipedia.org/wiki/OpenMP))
 
-Implicit parallelism, on the other hand, are out-of-the-box tools that allow the
-programmer not to worry about parallelization, e.g. such as
+Implicit parallelism, on the other hand, is the use of out-of-the-box tools that allow the
+programmer not to worry about parallelization, e.g., 
 [**gpuR**](https://cran.r-project.org/package=gpuR) for Matrix manipulation using
 GPU.
 
